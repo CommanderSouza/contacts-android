@@ -13,10 +13,8 @@
     <string name="send_sms_to_group">傳送簡訊給群組</string>
     <string name="send_email_to_group">傳送電子郵件給群組</string>
     <string name="fields_empty">請至少填寫一個欄位</string>
-    <string name="must_be_at_edit">您必須進入「編輯」畫面才能修改聯絡人</string>
     <string name="no_contacts_with_emails">找不到設有電子郵件地址的聯絡人</string>
     <string name="no_contacts_with_phone_numbers">找不到設有電話號碼的聯絡人</string>
-    <string name="new_contact">新增聯絡人</string>
     <string name="select_contact">選擇聯絡人</string>
     <string name="nickname">暱稱</string>
     <string name="no_groups">沒有群組</string>
@@ -39,18 +37,14 @@
     <string name="merge_duplicate_contacts">合併重複的聯絡人</string>
     <string name="no_favorites">您似乎尚未加入任何我的最愛聯絡人。</string>
     <string name="search_contacts">搜尋聯絡人</string>
-    <string name="search_favorites">搜尋我的最愛</string>
-    <string name="search_groups">搜尋群組</string>
     <string name="import_contacts">匯入聯絡人</string>
     <string name="export_contacts">匯出聯絡人</string>
     <string name="import_contacts_from_vcf">從 .vcf 檔案匯入聯絡人</string>
-    <string name="import_contacts_from_vcf_pro">從 .vcf 檔案匯入聯絡人（Pro）</string>
     <string name="export_contacts_to_vcf">將聯絡人匯出為 .vcf 檔案</string>
     <string name="target_contact_source">目標聯絡人來源</string>
     <string name="include_contact_sources">包含聯絡人來源</string>
     <string name="filename_without_vcf">檔案名稱（不含 .vcf）</string>
     <string name="dialpad">撥號鍵盤</string>
-    <string name="add_number_to_contact">將號碼加入聯絡人</string>
     <string name="prefix">姓名前綴</string>
     <string name="suffix">姓名後綴</string>
     <string name="phone_numbers">電話號碼</string>
@@ -69,7 +63,6 @@
     </plurals>
     <string name="faq_1_title">我想變更聯絡人畫面中顯示的欄位，可以嗎？</string>
     <string name="faq_1_text">可以，只需前往「設定」-&gt;「管理顯示的聯絡人欄位」，即可勾選要顯示的欄位。部分欄位預設為關閉，您可能會在裡面發現實用的新欄位。</string>
-    <string name="show_private_contacts">向 Fossify 電話、訊息與行事曆顯示私人聯絡人</string>
     <string name="format_phone_numbers">自動格式化電話號碼</string>
     <string name="toggle_favorite">切換我的最愛</string>
     <string name="street">街道</string>

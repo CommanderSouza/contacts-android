@@ -13,10 +13,8 @@
     <string name="send_sms_to_group">Envia un SMS a un grup</string>
     <string name="send_email_to_group">Envia un correu electrònic a un grup</string>
     <string name="fields_empty">S\'ha d\'omplir com a mínim un camp</string>
-    <string name="must_be_at_edit">Cal estar a la pantalla d\'edició per a modificar un contacte</string>
     <string name="no_contacts_with_emails">No s\'ha trobat cap contacte amb correu electrònic</string>
     <string name="no_contacts_with_phone_numbers">No s\'ha trobat cap contacte amb número de telèfon</string>
-    <string name="new_contact">Contacte nou</string>
     <string name="select_contact">Selecciona el contacte</string>
     <string name="nickname">Sobrenom</string>
     <string name="no_groups">No hi ha cap grup</string>
@@ -40,18 +38,14 @@
     <string name="no_favorites">Sembla que encara no heu afegit cap contacte preferit.</string>
     <string name="toggle_favorite">Commuta preferit</string>
     <string name="search_contacts">Cerca contactes</string>
-    <string name="search_favorites">Cerca preferits</string>
-    <string name="search_groups">Cerca grups</string>
     <string name="import_contacts">Importa contactes</string>
     <string name="export_contacts">Exporta contactes</string>
     <string name="import_contacts_from_vcf">Importa contactes des d\'un fitxer .vcf</string>
-    <string name="import_contacts_from_vcf_pro">Importa contactes des d\'un fitxer .vcf (Pro)</string>
     <string name="export_contacts_to_vcf">Exporta contactes a un fitxer .vcf</string>
     <string name="target_contact_source">Destinació de l\'origen dels contactes</string>
     <string name="include_contact_sources">Inclou l\'origen dels contactes</string>
     <string name="filename_without_vcf">Nom de fitxer (sense .vcf)</string>
     <string name="dialpad">Teclat de marcatge</string>
-    <string name="add_number_to_contact">Afegeix un número al contacte</string>
     <string name="suffix">Sufix</string>
     <string name="phone_numbers">Números de telèfon</string>
     <string name="emails">Correus electrònics</string>
@@ -72,7 +66,6 @@
     <string name="faq_1_title">Vull canviar quins camps són visibles als contactes. Puc fer-ho\?</string>
     <string name="faq_1_text">Sí, tot el que has de fer és anar a Configuració -&gt; Gestiona els camps mostrats de contacte. Allà es pot seleccionar quins camps han de ser visibles. Alguns d\'ells fins i tot estan desactivats de manera predeterminada, de manera que és possible que en trobeu de nous.</string>
     <string name="prefix">Prefix</string>
-    <string name="show_private_contacts">Mostra els contactes privats en el Fossify Phone, Messenger i Calendar</string>
     <string name="format_phone_numbers">Format dels números de telèfon</string>
     <string name="street">Carrer</string>
     <string name="neighborhood">Apartament o número d\'habitació</string>

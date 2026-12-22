@@ -13,10 +13,8 @@
     <string name="send_sms_to_group">Lähetä tekstiviesti ryhmälle</string>
     <string name="send_email_to_group">Lähetä sähköposti ryhmälle</string>
     <string name="fields_empty">Vähintään yhden kentän tulee olla täytettynä</string>
-    <string name="must_be_at_edit">Täytyy olla muokkauksessa</string>
     <string name="no_contacts_with_emails">Sähköpostillisia yhteystietoja ei löytynyt</string>
     <string name="no_contacts_with_phone_numbers">Puhelinnumerollisia yhteystietoja ei löytynyt</string>
-    <string name="new_contact">Uusi yhteystieto</string>
     <string name="select_contact">Valitse yhteystieto</string>
     <string name="nickname">Kutsumanimi</string>
     <string name="no_groups">Ei ryhmiä</string>
@@ -40,18 +38,14 @@
     <string name="no_favorites">Näyttää siltä, että et ole vielä lisännyt suosikkiyhteystietoja.</string>
     <string name="toggle_favorite">Vaihda suosikki</string>
     <string name="search_contacts">Etsi yhteystietoja</string>
-    <string name="search_favorites">Etsi suosikkeja</string>
-    <string name="search_groups">Etsi ryhmiä</string>
     <string name="import_contacts">Tuo yhteystietoja</string>
     <string name="export_contacts">Vie yhteystietoja</string>
     <string name="import_contacts_from_vcf">Tuo yhteystietoja .vcf-tiedostosta</string>
-    <string name="import_contacts_from_vcf_pro">Tuo yhteystietoja .vcf-tiedostosta (Pro)</string>
     <string name="export_contacts_to_vcf">Vie yhteystietoja .vcf-tiedostoon</string>
     <string name="target_contact_source">Yhteystietojen lähde</string>
     <string name="include_contact_sources">Sisällytä yhteystiedon lähteet</string>
     <string name="filename_without_vcf">Tiedostonimi (ilman .vcf-päätettä)</string>
     <string name="dialpad">Numeronäppäimistö</string>
-    <string name="add_number_to_contact">Lisää numero yhteystietoihin</string>
     <string name="prefix">Etuliite</string>
     <string name="suffix">Jälkiliite</string>
     <string name="phone_numbers">Puhelinnumerot</string>
@@ -71,7 +65,6 @@
     </plurals>
     <string name="faq_1_title">Voinko valita, mitkä täytettävät kentät näytetään yhteystiedon ominaisuuksissa?</string>
     <string name="faq_1_text">Kyllä. Mene asetuksiin -&gt; Valitse täytettävät kentät. Voit valita, mitkä kentät näytetään. Osa kentistä on oletuksena piilotettuna, joten saatat löytää joitain uusia.</string>
-    <string name="show_private_contacts">Näytä yksityiset kontaktit Fossify Phone:lle, Messenger:lle ja Calendar:lle</string>
     <string name="format_phone_numbers">Muotoile puhelinnumerot</string>
     <string name="street">Katu</string>
     <string name="neighborhood">Asunnon tai huoneiston numero</string>

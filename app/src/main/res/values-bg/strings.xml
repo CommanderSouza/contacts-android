@@ -13,10 +13,8 @@
     <string name="send_sms_to_group">Изпращане на SMS до групата</string>
     <string name="send_email_to_group">Изпращане на писмо до групата</string>
     <string name="fields_empty">Трябва да попълните най-малко едно поле</string>
-    <string name="must_be_at_edit">Трябва да сте в раздел Редакция, за да промените контакт</string>
     <string name="no_contacts_with_emails">Не са открити контакти с адрес на електронна поща</string>
     <string name="no_contacts_with_phone_numbers">Не са открити контакти с телефонен номер</string>
-    <string name="new_contact">Нов контакт</string>
     <string name="select_contact">Избиране на контакт</string>
     <string name="nickname">Прякор</string>
     <string name="no_groups">Няма групи</string>
@@ -40,18 +38,14 @@
     <string name="no_favorites">Все още не сте добавили контакти към избраните.</string>
     <string name="toggle_favorite">Превключване на избраните</string>
     <string name="search_contacts">Търсене на контакти</string>
-    <string name="search_favorites">Търсене на избрани</string>
-    <string name="search_groups">Търсене на групи</string>
     <string name="import_contacts">Внасяне на контакти</string>
     <string name="export_contacts">Изнасяне на контакти</string>
     <string name="import_contacts_from_vcf">Внасяне от .vcf файл</string>
-    <string name="import_contacts_from_vcf_pro">Внасяне от .vcf файл (Про)</string>
     <string name="export_contacts_to_vcf">Изнасяне във .vcf файл</string>
     <string name="target_contact_source">Източник на контакти</string>
     <string name="include_contact_sources">Включително следните източници на контакти</string>
     <string name="filename_without_vcf">Име на файла (без .vcf)</string>
     <string name="dialpad">Набиране на телефонни номера</string>
-    <string name="add_number_to_contact">Добавяне на номера към контакт</string>
     <string name="prefix">Титла</string>
     <string name="suffix">Наставка</string>
     <string name="phone_numbers">Телефонни номера</string>
@@ -71,7 +65,6 @@
     </plurals>
     <string name="faq_1_title">Искам да променя видимите полета за контактите. Мога ли да го направя\?</string>
     <string name="faq_1_text">Да, трябва да отворите Настройки → Управление на полетата. От там можете да изберете кои полета да бъдат видими. Някои от тях по подразбиране са скрити, така че може да откриете нови полета.</string>
-    <string name="show_private_contacts">Достъп до личните контакти на Fossify Phone, Messenger and Calendar</string>
     <string name="format_phone_numbers">Форматиране на телефонните номера</string>
     <string name="street">Улица</string>
     <string name="neighborhood">Апартамент</string>

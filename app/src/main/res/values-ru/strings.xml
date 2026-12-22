@@ -13,10 +13,8 @@
     <string name="send_sms_to_group">Отправить SMS группе</string>
     <string name="send_email_to_group">Отправить письмо группе</string>
     <string name="fields_empty">Необходимо заполнить как минимум 1 поле</string>
-    <string name="must_be_at_edit">Для изменения контакта необходимо находиться на экране редактирования</string>
     <string name="no_contacts_with_emails">Контакты с адресами электронной почты не найдены</string>
     <string name="no_contacts_with_phone_numbers">Контакты с номерами телефонов не найдены</string>
-    <string name="new_contact">Новый контакт</string>
     <string name="select_contact">Выбрать контакт</string>
     <string name="nickname">Псевдоним</string>
     <string name="no_groups">Нет групп</string>
@@ -40,18 +38,14 @@
     <string name="no_favorites">Похоже, вы ещё не добавили избранные контакты.</string>
     <string name="toggle_favorite">Переключить избранное</string>
     <string name="search_contacts">Поиск контактов</string>
-    <string name="search_favorites">Поиск избранного</string>
-    <string name="search_groups">Поиск групп</string>
     <string name="import_contacts">Импортировать контакты</string>
     <string name="export_contacts">Экспортировать контакты</string>
     <string name="import_contacts_from_vcf">Импорт из файла VCF</string>
-    <string name="import_contacts_from_vcf_pro">Импорт из файла VCF (Pro)</string>
     <string name="export_contacts_to_vcf">Экспорт в файл VCF</string>
     <string name="target_contact_source">Целевой источник контакта</string>
     <string name="include_contact_sources">Включить источники контактов</string>
     <string name="filename_without_vcf">Имя файла (без .vcf)</string>
     <string name="dialpad">Номеронабиратель</string>
-    <string name="add_number_to_contact">Добавить номер для контакта</string>
     <string name="prefix">Префикс</string>
     <string name="suffix">Суффикс</string>
     <string name="phone_numbers">Телефонные номера</string>
@@ -72,7 +66,6 @@
     </plurals>
     <string name="faq_1_title">Я хочу изменить поля, отображаемые у контактов. Могу ли я это сделать?</string>
     <string name="faq_1_text">Да, всё, что вам нужно сделать, это зайти в \"Настройки\" → \"Управление отображаемыми полями контактов\". Там вы сможете выбрать, какие поля должны быть видимы. Некоторые из них даже отключены по умолчанию, так что вы можете найти некоторые новые.</string>
-    <string name="show_private_contacts">Разрешить Fossify Phone, Messages и Calendar доступ к приватным контактам</string>
     <string name="format_phone_numbers">Форматировать номера телефонов</string>
     <string name="street">Улица</string>
     <string name="neighborhood">Квартира</string>

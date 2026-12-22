@@ -15,7 +15,6 @@
     <string name="fields_empty">Minst ett felt må fylles ut</string>
     <string name="no_contacts_with_emails">Ingen kontakter med e-post er funnet</string>
     <string name="no_contacts_with_phone_numbers">Ingen kontakter med telefonnumre er funnet</string>
-    <string name="new_contact">Ny kontakt</string>
     <string name="select_contact">Velg kontakt</string>
     <string name="nickname">Kallenavn</string>
     <string name="no_groups">Ingen grupper</string>
@@ -36,17 +35,13 @@
     <string name="show_only_contacts_with_numbers">Kun vis kontakter med telefonnumre</string>
     <string name="no_favorites">Det ser ut til at du ikke har lagt til noen favorittkontakter enda.</string>
     <string name="search_contacts">Søk i kontakter</string>
-    <string name="search_favorites">Søk i favoritter</string>
-    <string name="search_groups">Søk i grupper</string>
     <string name="import_contacts">Importer kontakter</string>
     <string name="export_contacts">Eksporter kontakter</string>
     <string name="import_contacts_from_vcf">Importer kontakter fra en .vcf-fil</string>
-    <string name="import_contacts_from_vcf_pro">Importer kontakter fra en .vcf-fil (Pro)</string>
     <string name="export_contacts_to_vcf">Eksporter kontakter til en .vcf-fil</string>
     <string name="include_contact_sources">Inkluder kontaktkilder</string>
     <string name="filename_without_vcf">Filnavn (uten .vcf)</string>
     <string name="dialpad">Tastatur</string>
-    <string name="add_number_to_contact">Legg til nummer i kontakt</string>
     <string name="prefix">Prefiks</string>
     <string name="suffix">Suffiks</string>
     <string name="phone_numbers">Telefonnummer</string>
@@ -65,10 +60,8 @@
         <item quantity="other">%d grupper</item>
     </plurals>
     <string name="faq_1_title">Jeg vil endre hvilke felter som er synlige for kontakter. Kan jeg gjøre det\?</string>
-    <string name="must_be_at_edit">Du må være på redigeringsskjermen for å endre en kontakt</string>
     <string name="change_photo">Endre bilde</string>
     <string name="target_contact_source">Mål for kontaktkilde</string>
-    <string name="show_private_contacts">Vis private kontakter i Fossify Phone, Fossify SMS Messenger og Fossify Calendar</string>
     <string name="format_phone_numbers">Formatere telefonnumre</string>
     <string name="street">Gate</string>
     <string name="city">By</string>

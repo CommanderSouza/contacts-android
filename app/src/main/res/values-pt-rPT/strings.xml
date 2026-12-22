@@ -7,14 +7,12 @@
     <string name="address">Endereço</string>
     <string name="phone_storage">Armazenamento do telefone</string>
     <string name="send_sms_to_contacts">Enviar SMS aos contactos</string>
-    <string name="new_contact">Novo contacto</string>
     <string name="inserting">A inserir…</string>
     <string name="company">Empresa</string>
     <string name="send_sms_to_group">Enviar SMS para o grupo</string>
     <string name="updating">Atualizando…</string>
     <string name="job_position">Cargo</string>
     <string name="send_email_to_group">Enviar e-mail para o grupo</string>
-    <string name="must_be_at_edit">Tem que estar no ecrã de edição para alterar um contacto</string>
     <string name="send_email_to_contacts">Enviar e-mail aos contactos</string>
     <string name="no_contacts_with_emails">Não existem contactos com endereço de e-mail</string>
     <string name="select_contact">Selecionar contacto</string>
@@ -34,12 +32,9 @@
     <string name="create_group">Criar um grupo</string>
     <string name="remove_photo">Remover foto</string>
     <string name="show_dialpad_button">Mostrar botão Marcador no ecrã principal</string>
-    <string name="show_private_contacts">Partilhar contactos entre Fossify Phone, Fossify Messages e Fossify Calendar</string>
     <string name="show_only_contacts_with_numbers">Mostrar apenas contactos com número de telefone</string>
-    <string name="search_groups">Pesquisar grupos</string>
     <string name="export_contacts">Exportar contactos</string>
     <string name="search_contacts">Pesquisar contatos</string>
-    <string name="search_favorites">Pesquisar favoritos</string>
     <string name="import_contacts">Importar contactos</string>
     <string name="import_contacts_from_vcf">Importar contactos de .vcf</string>
     <string name="filename_without_vcf">Nome do ficheiro (sem .vcf)</string>
@@ -60,8 +55,6 @@
     <string name="faq_1_title">Pretendo alterar os campos a mostrar nos contactos. É possível?</string>
     <string name="events">Eventos (data de nascimento, aniversário)</string>
     <string name="export_contacts_to_vcf">Exportar contactos para .vcf</string>
-    <string name="add_number_to_contact">Adicionar número ao contato</string>
-    <string name="import_contacts_from_vcf_pro">Importar contactos de .vcf (Pro)</string>
     <string name="no_contacts_with_phone_numbers">Não existem contactos com número de telefone</string>
     <string name="websites">Site</string>
     <string name="groups">Grupos</string>

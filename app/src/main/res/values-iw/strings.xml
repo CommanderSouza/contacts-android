@@ -13,10 +13,8 @@
     <string name="send_sms_to_group">שלח הודעה לקבוצה</string>
     <string name="send_email_to_group">שלח אימייל לקבוצה</string>
     <string name="fields_empty">יש למלא לפחות שדה אחד</string>
-    <string name="must_be_at_edit">עליך להיות במסך העריכה כדי לשנות איש קשר</string>
     <string name="no_contacts_with_emails">לא נמצאו אנשי קשר עם דוא\"ל</string>
     <string name="no_contacts_with_phone_numbers">לא נמצאו אנשי קשר עם מספרי טלפון</string>
-    <string name="new_contact">איש קשר חדש</string>
     <string name="select_contact">בחר איש קשר</string>
     <string name="nickname">כינוי</string>
     <string name="no_groups">אין קבוצות</string>
@@ -40,18 +38,14 @@
     <string name="no_favorites">נראה שאין לך עדיין אנשי קשר מועדפים.</string>
     <string name="toggle_favorite">מתג מועדף</string>
     <string name="search_contacts">חיפוש אנשי קשר</string>
-    <string name="search_favorites">חיפוש מועדפים</string>
-    <string name="search_groups">חיפוש קבוצות</string>
     <string name="import_contacts">ייבוא אנשי קשר</string>
     <string name="export_contacts">ייצוא אנשי קשר</string>
     <string name="import_contacts_from_vcf">ייבא אנשי קשר מקובץ ‎.vcf</string>
-    <string name="import_contacts_from_vcf_pro">ייבוא אנשי קשר מקובץ ‎.vcf (Pro)</string>
     <string name="export_contacts_to_vcf">ייצוא אנשי קשר לקובץ .vcf</string>
     <string name="target_contact_source">מקור איש קשר יעד</string>
     <string name="include_contact_sources">כלול מקורות ליצירת קשר</string>
     <string name="filename_without_vcf">שם קובץ (ללא .vcf)</string>
     <string name="dialpad">לוח חיוג</string>
-    <string name="add_number_to_contact">הוסף מספר לאיש קשר</string>
     <string name="prefix">קידומת</string>
     <string name="suffix">סיומת</string>
     <string name="phone_numbers">מספרי טלפון</string>
@@ -73,7 +67,6 @@
     <string name="faq_1_title">אני רוצה לשנות אילו שדות גלויים באנשי קשר. האם אני יכול לעשות זאת\?</string>
     <string name="faq_1_text">כן, כל מה שאתה צריך לעשות הוא להיכנס להגדרות -&gt; נהל שדות אנשי קשר המוצגים. שם תוכל לבחור אילו שדות יהיו גלויים. חלקם אפילו מושבתים כברירת מחדל, אז אולי תמצא שם כמה חדשים.</string>
     <string name="format_phone_numbers">עיצוב מספרי טלפון</string>
-    <string name="show_private_contacts">שיתוף אנשי קשר פרטיים עם יישומי הטלפון, ההודעות ולוח השנה של Fossify</string>
     <string name="street">רחוב</string>
     <string name="neighborhood">מספר דירה או סוויטה</string>
     <string name="city">עיר</string>

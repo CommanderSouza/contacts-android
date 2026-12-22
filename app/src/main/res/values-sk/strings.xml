@@ -13,10 +13,8 @@
     <string name="send_sms_to_group">Poslať skupine SMS</string>
     <string name="send_email_to_group">Poslať skupine email</string>
     <string name="fields_empty">Musí byť vyplnené aspoň 1 pole</string>
-    <string name="must_be_at_edit">Pre úpravu kontaktu musíte byť v Editore kontaktu</string>
     <string name="no_contacts_with_emails">Nenašli sa žiadne kontakty s emailami</string>
     <string name="no_contacts_with_phone_numbers">Nenašli sa žiadne kontakty s telefónnymi číslami</string>
-    <string name="new_contact">Nový kontakt</string>
     <string name="select_contact">Zvoľte kontakt</string>
     <string name="nickname">Prezývka</string>
     <string name="no_groups">Žiadne skupiny</string>
@@ -40,18 +38,14 @@
     <string name="no_favorites">Zdá sa, že ste ešte nepridali žiadne obľúbené kontakty.</string>
     <string name="toggle_favorite">Prepnúť obľúbené</string>
     <string name="search_contacts">Hľadať v kontaktoch</string>
-    <string name="search_favorites">Hľadať medzi obľúbenými</string>
-    <string name="search_groups">Hľadať medzi skupinami</string>
     <string name="import_contacts">Importovať kontakty</string>
     <string name="export_contacts">Exportovať kontakty</string>
     <string name="import_contacts_from_vcf">Importovať kontakty z .vcf súboru</string>
-    <string name="import_contacts_from_vcf_pro">Importovať kontakty z .vcf súboru (Pro)</string>
     <string name="export_contacts_to_vcf">Exportovať kontakty do .vcf súboru</string>
     <string name="target_contact_source">Cieľový zdroj kontaktov</string>
     <string name="include_contact_sources">Zahrnúť zdroje kontaktov</string>
     <string name="filename_without_vcf">Názov súboru (bez .vcf)</string>
     <string name="dialpad">Číselník</string>
-    <string name="add_number_to_contact">Pridať číslo kontaktu</string>
     <string name="prefix">Titul pred menom</string>
     <string name="suffix">Titul za priezviskom</string>
     <string name="phone_numbers">Telefónne čísla</string>
@@ -81,6 +75,5 @@
     <string name="country">Krajina</string>
     <string name="select_account">Vybrať účet</string>
     <string name="format_phone_numbers">Formátovať telefónne čísla</string>
-    <string name="show_private_contacts">Zobraziť súkromné kontakty vo Fossify Phone, Fossify SMS Messenger,Fossify Messages a kalendár</string>
     <string name="structured_addresses">Štruktúrovaná adresa (režim úprav)</string>
 </resources>

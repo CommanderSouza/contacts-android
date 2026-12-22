@@ -13,10 +13,8 @@
     <string name="send_sms_to_group">Skupini pošlji SMS</string>
     <string name="send_email_to_group">Skupni pošlji e-pošto</string>
     <string name="fields_empty">Izpolnjeno mora biti vsaj eno polje</string>
-    <string name="must_be_at_edit">Za urejanje stika morate biti na zaslonu za urejanje</string>
     <string name="no_contacts_with_emails">Najdenih ni bilo nobenih stikov z e-pošto</string>
     <string name="no_contacts_with_phone_numbers">Najdenih ni bilo nobenih stikov s telefonsko številko</string>
-    <string name="new_contact">Nov stik</string>
     <string name="select_contact">Izberi stik</string>
     <string name="nickname">Vzdevek</string>
     <string name="no_groups">Ni skupin</string>
@@ -40,18 +38,14 @@
     <string name="no_favorites">Videti je, da še niste dodali nobenega priljubljenega stika.</string>
     <string name="toggle_favorite">Preklopi priljubljene</string>
     <string name="search_contacts">Poišči stike</string>
-    <string name="search_favorites">Išči priljubljene</string>
-    <string name="search_groups">Išči skupine</string>
     <string name="import_contacts">Uvoz stikov</string>
     <string name="export_contacts">Izvoz stikov</string>
     <string name="import_contacts_from_vcf">Uvozi stike iz datoteke .vcf</string>
-    <string name="import_contacts_from_vcf_pro">Uvozi stike iz datoteke .vcf (Pro)</string>
     <string name="export_contacts_to_vcf">Izvoz stikov v datoteko .vcf</string>
     <string name="target_contact_source">Vir ciljnega stika</string>
     <string name="include_contact_sources">Vključi vire stikov</string>
     <string name="filename_without_vcf">Ime datoteke (brez .ics)</string>
     <string name="dialpad">Številčnica</string>
-    <string name="add_number_to_contact">Dodaj številko k stiku</string>
     <string name="prefix">Predpona</string>
     <string name="suffix">Pripona</string>
     <string name="phone_numbers">Telefonske številke</string>
@@ -73,7 +67,6 @@
     </plurals>
     <string name="faq_1_title">Spremeniti želim katera polja so vidna pri stikih. Lahko to storim\?</string>
     <string name="faq_1_text">Da, vse kar morate storiti je, da greste v Nastavitve -&gt; Upravljanje prikazanih polj stika. Tam lahko izberete katera polja naj bodo vidna. Nekatera od njih so celo privzeto onemogočena, zato boste tam morda našli nekaj novih.</string>
-    <string name="show_private_contacts">Prikaži zasebne stike v aplikacijah Fossify Phone, Messages in Calendar</string>
     <string name="street">Ulica</string>
     <string name="neighborhood">Številka stanovanja ali apartmaja</string>
     <string name="city">Mesto</string>

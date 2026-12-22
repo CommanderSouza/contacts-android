@@ -13,10 +13,8 @@
     <string name="send_sms_to_group">Даслаць SMS групе</string>
     <string name="send_email_to_group">Даслаць ліст групе</string>
     <string name="fields_empty">Як мінімум 1 поле павінна быць запоўнена</string>
-    <string name="must_be_at_edit">Вы павінны быць на экране рэдагавання, каб змяніць кантакт</string>
     <string name="no_contacts_with_emails">Кантакты з адрасамі электроннай пошты не знойдзены</string>
     <string name="no_contacts_with_phone_numbers">Кантакты з нумарамі тэлефонаў не знойдзены</string>
-    <string name="new_contact">Стварыць кантакт</string>
     <string name="select_contact">Выбраць кантакт</string>
     <string name="nickname">Мянушка</string>
     <string name="no_groups">Няма груп</string>
@@ -40,18 +38,14 @@
     <string name="no_favorites">Здаецца, вы яшчэ не дадалі ніякіх любімых кантактаў.</string>
     <string name="toggle_favorite">Пераключыць абранае</string>
     <string name="search_contacts">Пошук кантактаў</string>
-    <string name="search_favorites">Пошук абраных</string>
-    <string name="search_groups">Пошук груп</string>
     <string name="import_contacts">Імпартаваць кантакты</string>
     <string name="export_contacts">Экспартаваць кантакты</string>
     <string name="import_contacts_from_vcf">Імпартаваць кантакты з vcf-файла</string>
-    <string name="import_contacts_from_vcf_pro">Імпартаваць кантакты з vcf-файла (Pro)</string>
     <string name="export_contacts_to_vcf">Экспартаваць кантакты ў vcf-файл</string>
     <string name="target_contact_source">Мэтавая крыніца кантактаў</string>
     <string name="include_contact_sources">Уключыце крыніцы кантактаў</string>
     <string name="filename_without_vcf">Назва файла (без .vcf)</string>
     <string name="dialpad">Панэль набору нумароў</string>
-    <string name="add_number_to_contact">Дадаць нумар да кантакту</string>
     <string name="prefix">Прэфікс</string>
     <string name="suffix">Суфікс</string>
     <string name="phone_numbers">Нумары тэлефонаў</string>
@@ -82,6 +76,5 @@
     <string name="country">Краіна</string>
     <string name="select_account">Выбраць уліковы запіс</string>
     <string name="format_phone_numbers">Фарматаваць нумары тэлефонаў</string>
-    <string name="show_private_contacts">Паказаць прыватныя кантакты іншым праграмам Fossify</string>
     <string name="structured_addresses">Структураваныя адрасы (рэжым рэдагавання)</string>
 </resources>

@@ -13,10 +13,8 @@
     <string name="send_sms_to_group">SMS küldése csoportnak</string>
     <string name="send_email_to_group">E-mail küldése csoportnak</string>
     <string name="fields_empty">Legalább 1 mezőt ki kell tölteni</string>
-    <string name="must_be_at_edit">Névjegyet csak a szerkesztő képernyőn lehet módosítani</string>
     <string name="no_contacts_with_emails">Nem található e-mailt tartalmazó névjegy</string>
     <string name="no_contacts_with_phone_numbers">Nem található telefonszámot tartalmazó névjegy</string>
-    <string name="new_contact">Új névjegy</string>
     <string name="select_contact">Névjegy kiválasztása</string>
     <string name="nickname">Becenév</string>
     <string name="no_groups">Nincsenek csoportok</string>
@@ -40,18 +38,14 @@
     <string name="no_favorites">Úgy tűnik, hogy még nincsenek kedvencek felvéve.</string>
     <string name="toggle_favorite">Kedvenc be/ki</string>
     <string name="search_contacts">Névjegyek keresése</string>
-    <string name="search_favorites">Kedvencek keresése</string>
-    <string name="search_groups">Csoportok keresése</string>
     <string name="import_contacts">Névjegyek importálása</string>
     <string name="export_contacts">Névjegyek exportálása</string>
     <string name="import_contacts_from_vcf">Névjegyek importálása .vcf fájlból</string>
-    <string name="import_contacts_from_vcf_pro">Névjegyek importálása .vcf fájlból (Pro)</string>
     <string name="export_contacts_to_vcf">Névjegyek exportálása .vcf fájlba</string>
     <string name="target_contact_source">Cél névjegy forrása</string>
     <string name="include_contact_sources">Névjegyforrás belevétele</string>
     <string name="filename_without_vcf">Fájlnév (.vcf nélkül)</string>
     <string name="dialpad">Tárcsázó</string>
-    <string name="add_number_to_contact">Szám hozzáadása névjegyhez</string>
     <string name="prefix">Előtag</string>
     <string name="suffix">Utótag</string>
     <string name="phone_numbers">Telefonszámok</string>
@@ -71,7 +65,6 @@
     </plurals>
     <string name="faq_1_title">Módosítani szeretném a névjegyeknél megjelenítendő mezőket. Lehetséges ez\?</string>
     <string name="faq_1_text">Igen, csak menjen a Beállítások -&gt; Megjelenítendő névjegymezők kezelése menüponthoz. Itt kiválaszthatja a megjelenítendő mezőket. Néhány már alapértelmezés szerint sem jelenik meg, így más, új mezőket is találhat itt.</string>
-    <string name="show_private_contacts">Privát névjegyek megjelenítése a Fossify Telefon, Üzenetek és Naptár számára</string>
     <string name="format_phone_numbers">Telefonszámok formázása</string>
     <string name="street">Utca</string>
     <string name="neighborhood">Apartman vagy lakosztály száma</string>

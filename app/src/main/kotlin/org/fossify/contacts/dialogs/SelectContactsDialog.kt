@@ -87,7 +87,7 @@ class SelectContactsDialog(
             letterFastscroller.textColor = root.context.getProperTextColor().getColorStateList()
             letterFastscroller.pressedTextColor = adjustedPrimaryColor
             letterFastscrollerThumb.fontSize = root.context.getTextSize()
-            letterFastscrollerThumb.textColor = adjustedPrimaryColor.getContrastColor()
+            letterFastscrollerThumb.textColor = activity.getColor(org.fossify.commons.R.color.escale_on_primary)
             letterFastscrollerThumb.thumbColor = adjustedPrimaryColor.getColorStateList()
             letterFastscrollerThumb.setupWithFastScroller(letterFastscroller)
         }

@@ -15,7 +15,6 @@
     <string name="fields_empty">Turi būti užpildytas bent 1 laukas</string>
     <string name="no_contacts_with_emails">Nerasta adresatų su el. pašto adresais</string>
     <string name="no_contacts_with_phone_numbers">Nerasta adresatų su telefono numeriais</string>
-    <string name="new_contact">Naujas adresatas</string>
     <string name="select_contact">Pasirinkite kontaktą</string>
     <string name="nickname">Slapyvardis</string>
     <string name="no_groups">Nėra grupių</string>
@@ -36,18 +35,14 @@
     <string name="show_only_contacts_with_numbers">Rodyti tik adresatus su telefono numeriu</string>
     <string name="no_favorites">Atrodo, kad dar nesate pridėję jokių mėgstamų adresatų.</string>
     <string name="search_contacts">Ieškoti kontaktuose</string>
-    <string name="search_favorites">Ieškoti mėgiamiausiuose</string>
-    <string name="search_groups">Ieškoti grupėse</string>
     <string name="import_contacts">Importuoti adresatus</string>
     <string name="export_contacts">Eksportuoti adresatus</string>
     <string name="import_contacts_from_vcf">Importuoti adresatus iš .vcf failo</string>
-    <string name="import_contacts_from_vcf_pro">Importuoti adresatus iš .vcf failo (Pro)</string>
     <string name="export_contacts_to_vcf">Eksportuoti adresatus į .vcf failą</string>
     <string name="target_contact_source">Tikslinis kontaktų šaltinis</string>
     <string name="include_contact_sources">Įtraukite kontaktinius šaltinius</string>
     <string name="filename_without_vcf">Failo pavadinimas (be .vcf)</string>
     <string name="dialpad">Numerio rinkiklis</string>
-    <string name="add_number_to_contact">Pridėti numerį, su kuriuo galima susisiekti</string>
     <string name="prefix">Priešdėlis</string>
     <string name="suffix">Priesaga</string>
     <string name="phone_numbers">Telefono numeriai</string>

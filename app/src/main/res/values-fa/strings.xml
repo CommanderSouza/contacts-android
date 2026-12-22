@@ -27,13 +27,10 @@
     <string name="show_only_contacts_with_numbers">نمایش تنها مخاطبان با شماره تلفن</string>
     <string name="no_favorites">چنین پیداست که هنوز هیچ مخاطب برگزیده‌ای ندارید.</string>
     <string name="merge_duplicate_contacts">یکی کردن مخاطبان تکراری</string>
-    <string name="search_groups">جست‌وجو در گروه‌ها</string>
-    <string name="search_favorites">جست‌وجو بین برگزیدگان</string>
     <string name="search_contacts">جست‌وجو بین مخاطبان</string>
     <string name="import_contacts">درون‌برد مخاطبان</string>
     <string name="export_contacts">برون‌برد مخاطبان</string>
     <string name="import_contacts_from_vcf">درون‌برد مخاطبان از یک فایل vcf</string>
-    <string name="import_contacts_from_vcf_pro">درون‌برد مخاطبان از یک فایل vcf (پیشرفته)</string>
     <string name="export_contacts_to_vcf">برون‌برد مخاطبان به یک فایل vcf</string>
     <string name="include_contact_sources">قرار دادن منابع مخاطب</string>
     <string name="filename_without_vcf">نام فایل (بدون .vcf)</string>
@@ -53,8 +50,6 @@
         <item quantity="one">%d گروه</item>
         <item quantity="other">%d گروه</item>
     </plurals>
-    <string name="show_private_contacts">نمایش مخاطبان خصوصی به تلفن، پیامک و گاه‌شمار</string>
-    <string name="add_number_to_contact">افزودن شماره به مخاطب</string>
     <string name="phone_numbers">شماره تلفن‌ها</string>
     <string name="addresses">نشانی‌ها</string>
     <string name="no_contacts_with_emails">هیچ مخاطبی با ایمیل پیدا نشد</string>
@@ -63,8 +58,6 @@
     <string name="nickname">نام مستعار</string>
     <string name="remove_from_group">حذف از گروه</string>
     <string name="no_group_participants">این گروه خالی است</string>
-    <string name="must_be_at_edit">باید در صفحه ویرایش باشید تا مخاطبی را اصلاح کنید</string>
-    <string name="new_contact">مخاطب نو</string>
     <string name="no_groups">بدون گروه</string>
     <string name="create_new_group">ساختن گروهی نو</string>
     <string name="create_group_under_account">ساختن گروه در حساب</string>

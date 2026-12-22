@@ -13,10 +13,8 @@
     <string name="send_sms_to_group">Poslat skupině SMS</string>
     <string name="send_email_to_group">Poslat skupině e-mail</string>
     <string name="fields_empty">Musí být vyplněno alespoň 1 pole</string>
-    <string name="must_be_at_edit">Pro úpravu kontaktu musíte být v Editoru kontaktu</string>
     <string name="no_contacts_with_emails">Nenalezeny žádné kontakty s e-maily</string>
     <string name="no_contacts_with_phone_numbers">Nenalezeny žádné kontakty s telefonními čísly</string>
-    <string name="new_contact">Nový kontakt</string>
     <string name="select_contact">Zvolte kontakt</string>
     <string name="nickname">Přezdívka</string>
     <string name="no_groups">Žádné skupiny</string>
@@ -40,18 +38,14 @@
     <string name="no_favorites">Vypadá to, že jste ještě nepřidali žádné oblíbené kontakty.</string>
     <string name="toggle_favorite">Přepínač oblíbenosti</string>
     <string name="search_contacts">Hledat kontakty</string>
-    <string name="search_favorites">Hledat oblíbené</string>
-    <string name="search_groups">Hledat skupiny</string>
     <string name="import_contacts">Importovat kontakty</string>
     <string name="export_contacts">Exportovat kontakty</string>
     <string name="import_contacts_from_vcf">Importovat kontakty z .vcf souboru</string>
-    <string name="import_contacts_from_vcf_pro">Importovat kontakty z .vcf souboru (Pro)</string>
     <string name="export_contacts_to_vcf">Exportovat kontakty do .vcf souboru</string>
     <string name="target_contact_source">Cílový zdroj kontaktů</string>
     <string name="include_contact_sources">Zahrnout zdroje kontaktů</string>
     <string name="filename_without_vcf">Název souboru (bez .vcf)</string>
     <string name="dialpad">Číselník</string>
-    <string name="add_number_to_contact">Přidat číslo kontaktu</string>
     <string name="prefix">Titul před jménem</string>
     <string name="suffix">Titul za příjmením</string>
     <string name="phone_numbers">Telefonní čísla</string>
@@ -72,7 +66,6 @@
     </plurals>
     <string name="faq_1_title">Chci upravit viditelná pole kontaktů. Lze to?</string>
     <string name="faq_1_text">Ano, stačí jít do Nastavení -&gt; Spravovat zobrazená pole kontaktů. Tam si můžete zvolit, která pole mají být viditelná. Některá jsou ve výchozím stavu vypnutá, takže tam můžete objevit i nová pole.</string>
-    <string name="show_private_contacts">Zobrazit soukromé kontakty v aplikacích Telefon, Zprávy a Kalendář Fossify</string>
     <string name="format_phone_numbers">Formátovat telefonní čísla</string>
     <string name="neighborhood">Číslo bytu</string>
     <string name="pobox">P. O. BOX</string>

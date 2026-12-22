@@ -11,7 +11,6 @@
     <string name="updating">अपडेट हो रहा है…</string>
     <string name="phone_storage">फोन स्टोरेज</string>
     <string name="no_contacts_with_emails">ईमेल वाला कोई संपर्क नहीं मिला</string>
-    <string name="new_contact">नया संपर्क</string>
     <string name="change_photo">छवि बदलो</string>
     <string name="manage_shown_contact_fields">दिखाए गए संपर्क फ़ील्ड प्रबंधित करें</string>
     <string name="contacts">संपर्क</string>
@@ -24,7 +23,6 @@
     <string name="send_sms_to_contacts">संपर्कों को SMS भेजें</string>
     <string name="send_sms_to_group">समूह को SMS भेजें</string>
     <string name="fields_empty">कम से कम 1 फ़ील्ड भरना होगा</string>
-    <string name="must_be_at_edit">किसी संपर्क को संशोधित करने के लिए आपको संपादन स्क्रीन पर होना चाहिए</string>
     <string name="no_contacts_with_phone_numbers">फ़ोन नंबर वाला कोई संपर्क नहीं मिला</string>
     <string name="nickname">उपनाम</string>
     <string name="no_groups">कोई समूह नहीं</string>
@@ -39,13 +37,9 @@
     <string name="show_phone_numbers">फ़ोन नंबर दिखाएं</string>
     <string name="show_contact_thumbnails">संपर्क थंबनेल दिखाएँ</string>
     <string name="show_dialpad_button">मुख्य स्क्रीन पर एक डायलपैड बटन दिखाएँ</string>
-    <string name="show_private_contacts">Fossify Phone, Fossify SMS Messenger और Fossify Calendar में निजी संपर्क दिखाएं</string>
     <string name="merge_duplicate_contacts">डुप्लिकेट संपर्कों को मर्ज करें</string>
     <string name="import_contacts_from_vcf">.vcf फ़ाइल से संपर्क आयात करें</string>
-    <string name="import_contacts_from_vcf_pro">.vcf फ़ाइल से संपर्क आयात करें (Pro)</string>
     <string name="search_contacts">संपर्क खोजें</string>
-    <string name="search_favorites">पसंदीदा खोजें</string>
-    <string name="search_groups">समूह खोजें</string>
     <string name="import_contacts">संपर्क आयात करें</string>
     <string name="export_contacts">संपर्क निर्यात करें</string>
     <string name="export_contacts_to_vcf">संपर्कों को .vcf फ़ाइल में निर्यात करें</string>
@@ -53,7 +47,6 @@
     <string name="include_contact_sources">संपर्क सूत्र शामिल करें</string>
     <string name="filename_without_vcf">फ़ाइल नाम (.vcf के बिना)</string>
     <string name="dialpad">डायलपैड</string>
-    <string name="add_number_to_contact">संपर्क करने के लिए नंबर जोड़ें</string>
     <string name="prefix">उपसर्ग</string>
     <string name="suffix">प्रत्यय</string>
     <string name="phone_numbers">दूरभाष संख्या</string>

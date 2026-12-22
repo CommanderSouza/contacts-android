@@ -18,7 +18,6 @@ import org.fossify.commons.extensions.*
 import org.fossify.commons.helpers.*
 import org.fossify.commons.models.FAQItem
 import org.fossify.commons.models.RadioItem
-import org.fossify.commons.models.Release
 import org.fossify.commons.models.contacts.Contact
 import org.fossify.contacts.BuildConfig
 import org.fossify.contacts.R
@@ -63,7 +62,6 @@ class MainActivity : SimpleActivity(), RefreshContactsListener {
         storeStateVariables()
         setupTabs()
         checkContactPermissions()
-        checkWhatsNewDialog()
     }
 
     private fun checkContactPermissions() {
@@ -134,7 +132,7 @@ class MainActivity : SimpleActivity(), RefreshContactsListener {
         }
 
         val dialpadIcon =
-            resources.getColoredDrawableWithColor(org.fossify.commons.R.drawable.ic_dialpad_vector, properPrimaryColor.getContrastColor())
+            resources.getColoredDrawableWithColor(org.fossify.commons.R.drawable.ic_dialpad_vector, getColor(org.fossify.commons.R.color.escale_on_primary))
         binding.mainDialpadButton.apply {
             setImageDrawable(dialpadIcon)
             background.applyColorFilter(properPrimaryColor)
@@ -175,8 +173,6 @@ class MainActivity : SimpleActivity(), RefreshContactsListener {
             findItem(R.id.dialpad).isVisible = !config.showDialpadButton
             findItem(R.id.change_view_type).isVisible = currentFragment == findViewById(R.id.favorites_fragment)
             findItem(R.id.column_count).isVisible = currentFragment == findViewById(R.id.favorites_fragment) && config.viewType == VIEW_TYPE_GRID
-            findItem(R.id.more_apps_from_us).isVisible =
-                resources.getBoolean(org.fossify.commons.R.bool.is_google_play_build)
         }
     }
 
@@ -200,7 +196,6 @@ class MainActivity : SimpleActivity(), RefreshContactsListener {
                 R.id.sort -> showSortingDialog(showCustomSorting = getCurrentFragment() is FavoritesFragment)
                 R.id.filter -> showFilterDialog()
                 R.id.dialpad -> launchDialpad()
-                R.id.more_apps_from_us -> launchMoreAppsFromUsIntent()
                 R.id.change_view_type -> changeViewType()
                 R.id.column_count -> changeColumnCount()
                 R.id.settings -> launchSettings()
@@ -250,24 +245,22 @@ class MainActivity : SimpleActivity(), RefreshContactsListener {
 
     @SuppressLint("NewApi")
     private fun checkShortcuts() {
-        val appIconColor = config.appIconColor
-        if (isNougatMR1Plus() && config.lastHandledShortcutColor != appIconColor) {
-            val createNewContact = getCreateNewContactShortcut(appIconColor)
+        val color = getProperPrimaryColor()
+        if (isNougatMR1Plus() && config.lastHandledShortcutColor != color) {
+            val createNewContact = getCreateNewContactShortcut()
 
             try {
                 shortcutManager.dynamicShortcuts = Arrays.asList(createNewContact)
-                config.lastHandledShortcutColor = appIconColor
+                config.lastHandledShortcutColor = color
             } catch (ignored: Exception) {
             }
         }
     }
 
     @SuppressLint("NewApi")
-    private fun getCreateNewContactShortcut(appIconColor: Int): ShortcutInfo {
+    private fun getCreateNewContactShortcut(): ShortcutInfo {
         val newEvent = getString(org.fossify.commons.R.string.create_new_contact)
-        val drawable = resources.getDrawable(org.fossify.commons.R.drawable.shortcut_plus)
-        (drawable as LayerDrawable).findDrawableByLayerId(org.fossify.commons.R.id.shortcut_plus_background).applyColorFilter(appIconColor)
-        val bmp = drawable.convertToBitmap()
+        val bmp = resources.getDrawable(org.fossify.commons.R.drawable.shortcut_plus, theme).convertToBitmap()
 
         val intent = Intent(this, EditContactActivity::class.java)
         intent.action = Intent.ACTION_VIEW
@@ -557,12 +550,6 @@ class MainActivity : SimpleActivity(), RefreshContactsListener {
                     0
                 }
             }
-        }
-    }
-
-    private fun checkWhatsNewDialog() {
-        arrayListOf<Release>().apply {
-            checkWhatsNew(this, BuildConfig.VERSION_CODE)
         }
     }
 }

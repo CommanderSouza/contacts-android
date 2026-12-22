@@ -34,7 +34,6 @@ import org.fossify.commons.extensions.beGone
 import org.fossify.commons.extensions.beInvisible
 import org.fossify.commons.extensions.beVisible
 import org.fossify.commons.extensions.beVisibleIf
-import org.fossify.commons.extensions.checkAppSideloading
 import org.fossify.commons.extensions.getCachePhoto
 import org.fossify.commons.extensions.getContactPublicUri
 import org.fossify.commons.extensions.getContactUriRawId
@@ -156,6 +155,9 @@ class EditContactActivity : ContactActivity() {
     private var emailViewToColor: EditText? = null
     private var originalContactSource = ""
     private val binding by viewBinding(ActivityEditContactBinding::inflate)
+    override val appBar get() = binding.contactAppbar
+    override val toolbar get() = binding.contactToolbar
+    override val photoShadow get() = binding.contactPhotoTopShadow
 
     enum class PrimaryNumberStatus {
         UNCHANGED, STARRED, UNSTARRED
@@ -165,14 +167,11 @@ class EditContactActivity : ContactActivity() {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
 
-        if (checkAppSideloading()) {
-            return
-        }
-
         setupEdgeToEdge(
             padBottomImeAndSystem = listOf(binding.contactScrollview)
         )
         setupMenu()
+        followPhoto(binding.contactScrollview, binding.contactPhoto)
 
         val action = intent.action
         isThirdPartyIntent = action == Intent.ACTION_EDIT || action == Intent.ACTION_INSERT || action == ADD_NEW_CONTACT_NUMBER
@@ -205,7 +204,7 @@ class EditContactActivity : ContactActivity() {
         if (resultCode == RESULT_OK) {
             when (requestCode) {
                 INTENT_TAKE_PHOTO, INTENT_CHOOSE_PHOTO -> startCropPhotoIntent(lastPhotoIntentUri, resultData?.data)
-                INTENT_CROP_PHOTO -> updateContactPhoto(lastPhotoIntentUri.toString(), binding.contactPhoto, binding.contactPhotoBottomShadow)
+                INTENT_CROP_PHOTO -> updateContactPhoto(lastPhotoIntentUri.toString(), binding.contactPhoto)
             }
         }
     }
@@ -293,9 +292,8 @@ class EditContactActivity : ContactActivity() {
 
         if (contact!!.photoUri.isEmpty() && contact!!.photo == null) {
             showPhotoPlaceholder(binding.contactPhoto)
-            binding.contactPhotoBottomShadow.beGone()
         } else {
-            updateContactPhoto(contact!!.photoUri, binding.contactPhoto, binding.contactPhotoBottomShadow, contact!!.photo)
+            updateContactPhoto(contact!!.photoUri, binding.contactPhoto, contact!!.photo)
         }
 
         val textColor = getProperTextColor()
@@ -1589,7 +1587,6 @@ class EditContactActivity : ContactActivity() {
                 CHOOSE_PHOTO -> startChoosePhotoIntent()
                 else -> {
                     showPhotoPlaceholder(binding.contactPhoto)
-                    binding.contactPhotoBottomShadow.beGone()
                 }
             }
         }

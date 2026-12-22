@@ -13,10 +13,8 @@
     <string name="send_sms_to_group">グループにSMSを送信</string>
     <string name="send_email_to_group">グループにメールを送信</string>
     <string name="fields_empty">少なくとも1つの入力欄に入力する必要があります</string>
-    <string name="must_be_at_edit">連絡先を編集するには編集画面に切り替えてください</string>
     <string name="no_contacts_with_emails">メールアドレスが登録された連絡先が見つかりません</string>
     <string name="no_contacts_with_phone_numbers">電話番号が登録された連絡先が見つかりません</string>
-    <string name="new_contact">新しい連絡先</string>
     <string name="select_contact">連絡先を選択</string>
     <string name="nickname">ニックネーム</string>
     <string name="no_groups">グループがありません</string>
@@ -40,18 +38,14 @@
     <string name="no_favorites">お気に入りの連絡先はまだありません。</string>
     <string name="toggle_favorite">お気に入りの切り替え</string>
     <string name="search_contacts">連絡先を検索</string>
-    <string name="search_favorites">お気に入りを検索</string>
-    <string name="search_groups">グループを検索</string>
     <string name="import_contacts">連絡先をインポート</string>
     <string name="export_contacts">連絡先をエクスポート</string>
     <string name="import_contacts_from_vcf">.vcfファイルから連絡先をインポート</string>
-    <string name="import_contacts_from_vcf_pro">.vcfファイルから連絡先をインポート（Pro）</string>
     <string name="export_contacts_to_vcf">連絡先を.vcfファイルにエクスポート</string>
     <string name="target_contact_source">対象となる連絡先のソース</string>
     <string name="include_contact_sources">連絡先のソースを含める</string>
     <string name="filename_without_vcf">ファイル名（.vcfを含めない）</string>
     <string name="dialpad">ダイヤルパッド</string>
-    <string name="add_number_to_contact">連絡先に番号を追加</string>
     <string name="prefix">敬称（名前の前）</string>
     <string name="suffix">敬称（名前の後）</string>
     <string name="phone_numbers">電話番号</string>
@@ -72,7 +66,6 @@
     <string name="faq_1_title">連絡先に表示される項目を変更することはできますか？</string>
     <string name="faq_1_text">可能です。「設定」の「連絡先に表示するフィールドを管理」から、表示する項目を選択できます。これらの中にはデフォルトで無効になっている項目もあるので、新しい項目が見つかるかもしれません。</string>
     <string name="format_phone_numbers">電話番号の形式</string>
-    <string name="show_private_contacts">非公開の連絡先をFossify電話、Fossify SMSメッセンジャー、Fossifyカレンダーに表示</string>
     <string name="street">通り</string>
     <string name="neighborhood">部屋番号</string>
     <string name="city">市</string>

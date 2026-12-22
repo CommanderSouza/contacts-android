@@ -13,10 +13,8 @@
     <string name="send_sms_to_group">Enviar SMS ao grupo</string>
     <string name="send_email_to_group">Enviar email ao grupo</string>
     <string name="fields_empty">Polo menos hai que completar 1 campo</string>
-    <string name="must_be_at_edit">Debes atoparte na pantalla Editar para modificar un contacto</string>
     <string name="no_contacts_with_emails">Non atoparonse contactos con correos electrónicos</string>
     <string name="no_contacts_with_phone_numbers">Non se atopan contactos con número de teléfono</string>
-    <string name="new_contact">Novo contacto</string>
     <string name="select_contact">Seleccionar contacto</string>
     <string name="nickname">Alcume</string>
     <string name="no_groups">Sen grupos</string>
@@ -40,18 +38,14 @@
     <string name="no_favorites">Semella que aínda non engadiches ningún contacto favorito.</string>
     <string name="toggle_favorite">Engadir como favorito</string>
     <string name="search_contacts">Buscar contactos</string>
-    <string name="search_favorites">Atopalos favoritos</string>
-    <string name="search_groups">Atopalos grupos</string>
     <string name="import_contacts">Importar contactos</string>
     <string name="export_contacts">Exportar contactos</string>
     <string name="import_contacts_from_vcf">Importar contactos dun ficheiro .vcf</string>
-    <string name="import_contacts_from_vcf_pro">Importar contactos dun ficheiro .vcf (Pro)</string>
     <string name="export_contacts_to_vcf">Exportar contactos a un ficheiro .vcf</string>
     <string name="target_contact_source">Destino da orixe do contacto</string>
     <string name="include_contact_sources">Incluír fonte dos contactos</string>
     <string name="filename_without_vcf">Nome do ficheiro (sen .vcf)</string>
     <string name="dialpad">Marcador</string>
-    <string name="add_number_to_contact">Engadir número o contacto</string>
     <string name="prefix">Prefixo</string>
     <string name="suffix">Sufixo</string>
     <string name="phone_numbers">Números de teléfono</string>
@@ -71,7 +65,6 @@
     </plurals>
     <string name="faq_1_title">Quero cambialos campos visibles nos contactos. Podo facelo\?</string>
     <string name="faq_1_text">Si, chega con acceder a Axustes -&gt; Xestionar campos mostrados. Aquí, pode escoller os campos que serán mostrados. Algúns dos campos xa están agochados e así pode mostrar algúns destes.</string>
-    <string name="show_private_contacts">Amosar os contactos privados a Fossify Phone, Messenger e Calendar</string>
     <string name="format_phone_numbers">Formato dos números de teléfono</string>
     <string name="street">Rúa</string>
     <string name="neighborhood">Número de apartamento ou habitación</string>

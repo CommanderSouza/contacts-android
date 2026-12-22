@@ -99,7 +99,7 @@ abstract class MyViewPagerFragment<Binding : MyViewPagerFragment.InnerBinding>(c
         innerBinding.letterFastscroller?.textColor = textColor.getColorStateList()
         innerBinding.letterFastscroller?.pressedTextColor = adjustedPrimaryColor
         innerBinding.letterFastscrollerThumb?.fontSize = context.getTextSize()
-        innerBinding.letterFastscrollerThumb?.textColor = adjustedPrimaryColor.getContrastColor()
+        innerBinding.letterFastscrollerThumb?.textColor = context.getColor(org.fossify.commons.R.color.escale_on_primary)
         innerBinding.letterFastscrollerThumb?.thumbColor = adjustedPrimaryColor.getColorStateList()
     }
 

@@ -13,10 +13,8 @@
     <string name="send_sms_to_group">Trimiteți SMS către grup</string>
     <string name="send_email_to_group">Trimiteți e-mail către grup</string>
     <string name="fields_empty">Cel puțin 1 câmp trebuie completat</string>
-    <string name="must_be_at_edit">Trebuie să fiți în ecranul Editare pentru a modifica un contact</string>
     <string name="no_contacts_with_emails">Nu au fost găsite contacte cu e-mailuri</string>
     <string name="no_contacts_with_phone_numbers">Nu au fost găsite contacte cu numere de telefon</string>
-    <string name="new_contact">Contact nou</string>
     <string name="select_contact">Selectați contactul</string>
     <string name="nickname">Poreclă</string>
     <string name="no_groups">Niciun grup</string>
@@ -40,18 +38,14 @@
     <string name="no_favorites">Se pare că nu ați adăugat încă nicio persoană de contact favorită.</string>
     <string name="toggle_favorite">Comutați favoritele</string>
     <string name="search_contacts">Căutare contacte</string>
-    <string name="search_favorites">Căutare favorite</string>
-    <string name="search_groups">Căutare grupuri</string>
     <string name="import_contacts">Importați contacte</string>
     <string name="export_contacts">Exportați contacte</string>
     <string name="import_contacts_from_vcf">Importați contacte dintr-un fișier .vcf</string>
-    <string name="import_contacts_from_vcf_pro">Importați contacte dintr-un fișier .vcf (Pro)</string>
     <string name="export_contacts_to_vcf">Exportați contactele într-un fișier .vcf</string>
     <string name="target_contact_source">Sursa de contact țintă</string>
     <string name="include_contact_sources">Includeți sursele de contact</string>
     <string name="filename_without_vcf">Numele fișierului (fără .vcf)</string>
     <string name="dialpad">Tastatură telefonică</string>
-    <string name="add_number_to_contact">Adăugați numărul la contact</string>
     <string name="suffix">Sufix</string>
     <string name="phone_numbers">Numere de telefon</string>
     <string name="emails">E-mailuri</string>
@@ -73,7 +67,6 @@
     <string name="faq_1_text">Da, tot ce trebuie să faceți este să accesați Setări -&gt; Gestionați câmpurile de contact afișate. Acolo puteți selecta ce câmpuri ar trebui să fie vizibile. Unele dintre ele sunt chiar dezactivate în mod implicit, așa că s-ar putea să găsiți unele noi acolo.</string>
     <string name="prefix">Prefix</string>
     <string name="format_phone_numbers">Formatează numerele de telefon</string>
-    <string name="show_private_contacts">Afișează contactele private în Fossify Telefon, Mesaje și Calendar</string>
     <string name="pobox">Cutie poștală</string>
     <string name="street">Stradă</string>
     <string name="neighborhood">Apartament</string>

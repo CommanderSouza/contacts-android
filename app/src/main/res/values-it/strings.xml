@@ -13,10 +13,8 @@
     <string name="send_sms_to_group">Invia un SMS al gruppo</string>
     <string name="send_email_to_group">Invia un\'email al gruppo</string>
     <string name="fields_empty">Almeno 1 campo deve essere compilato</string>
-    <string name="must_be_at_edit">Si deve stare nella schermata di modifica per modificare un contatto</string>
     <string name="no_contacts_with_emails">Nessun contatto trovato con un\'email</string>
     <string name="no_contacts_with_phone_numbers">Nessun contatto trovato con un numero di telefono</string>
-    <string name="new_contact">Nuovo contatto</string>
     <string name="select_contact">Seleziona contatto</string>
     <string name="nickname">Soprannome</string>
     <string name="no_groups">Nessun gruppo</string>
@@ -40,18 +38,14 @@
     <string name="no_favorites">Non si ha ancora nessun contatto preferito.</string>
     <string name="toggle_favorite">Attiva/disattiva preferito</string>
     <string name="search_contacts">Cerca contatti</string>
-    <string name="search_favorites">Cerca preferiti</string>
-    <string name="search_groups">Cerca gruppi</string>
     <string name="import_contacts">Importa contatti</string>
     <string name="export_contacts">Esporta contatti</string>
     <string name="import_contacts_from_vcf">Importa contatti da un file .vcf</string>
-    <string name="import_contacts_from_vcf_pro">Importa contatti da un file .vcf (Pro)</string>
     <string name="export_contacts_to_vcf">Esporta contatti in un file .vcf</string>
     <string name="target_contact_source">Individua la provenienza del contatto</string>
     <string name="include_contact_sources">Includi la provenienza del contatto</string>
     <string name="filename_without_vcf">Nome del file (senza .vcf)</string>
     <string name="dialpad">Tastiera</string>
-    <string name="add_number_to_contact">Aggiungi numero ai contatti</string>
     <string name="prefix">Prefisso</string>
     <string name="suffix">Suffisso</string>
     <string name="phone_numbers">Numeri di telefono</string>
@@ -72,7 +66,6 @@
     </plurals>
     <string name="faq_1_title">Voglio cambiare i campi visibili ai contatti. Come posso fare?</string>
     <string name="faq_1_text">Si può farlo andando in Impostazioni -&gt; Gestisci i campi mostrati. Qui si possono selezionare i campi che saranno visibili, alcuni sono disabilitati in maniera predefinita, quindi si possono trovare campi aggiuntivi.</string>
-    <string name="show_private_contacts">Mostra i contatti privati al telefono Fossify, Messaggi e Calendario</string>
     <string name="format_phone_numbers">Formatta i numeri di telefono</string>
     <string name="street">Via</string>
     <string name="neighborhood">Numero dell\'appartamento o della suite</string>

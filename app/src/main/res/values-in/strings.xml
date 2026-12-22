@@ -13,10 +13,8 @@
     <string name="send_sms_to_group">Kirim SMS ke grup</string>
     <string name="send_email_to_group">Kirim surel ke grup</string>
     <string name="fields_empty">Setidaknya 1 kolom harus diisi</string>
-    <string name="must_be_at_edit">Anda harus berada di layar Sunting untuk mengubah kontak</string>
     <string name="no_contacts_with_emails">Tidak ada kontak dengan alamat surel yang ditemukan</string>
     <string name="no_contacts_with_phone_numbers">Tidak ada kontak dengan nomor telepon yang ditemukan</string>
-    <string name="new_contact">Kontak baru</string>
     <string name="select_contact">Pilih kontak</string>
     <string name="nickname">Nama panggilan</string>
     <string name="no_groups">Tidak ada grup</string>
@@ -40,18 +38,14 @@
     <string name="no_favorites">Sepertinya anda belum menambahkan kontak favorit.</string>
     <string name="toggle_favorite">Alih favorit</string>
     <string name="search_contacts">Cari kontak</string>
-    <string name="search_favorites">Cari favorit</string>
-    <string name="search_groups">Cari grup</string>
     <string name="import_contacts">Impor kontak</string>
     <string name="export_contacts">Ekspor kontak</string>
     <string name="import_contacts_from_vcf">Impor kontak dari file .vcf</string>
-    <string name="import_contacts_from_vcf_pro">Impor kontak dari file .vcf (Pro)</string>
     <string name="export_contacts_to_vcf">Ekspor kontak ke file .vcf</string>
     <string name="target_contact_source">Target sumber kontak</string>
     <string name="include_contact_sources">Sertakan sumber kontak</string>
     <string name="filename_without_vcf">Nama file (tanpa .vcf)</string>
     <string name="dialpad">Telepon</string>
-    <string name="add_number_to_contact">Tambahkan nomor ke kontak</string>
     <string name="prefix">Awalan</string>
     <string name="suffix">Akhiran</string>
     <string name="phone_numbers">Nomor telepon</string>
@@ -71,7 +65,6 @@
     </plurals>
     <string name="faq_1_title">Saya ingin mengubah ruas yang ditampilkan pada kontak. Bisakah saya melakukannya?</string>
     <string name="faq_1_text">Ya, yang perlu anda lakukan adalah kunjungi Pengaturan -&gt; Kelola ruas kontak yang ditampilkan. Lalu anda bisa memilih ruas yang ingin ditampilkan. Beberapa ruas dinonaktifkan secara bawaan, jadi anda mungkin akan menemukan yang baru di sana.</string>
-    <string name="show_private_contacts">Tampilkan kontak pribadi ke Fossify Phone, Messages, dan Calendar</string>
     <string name="format_phone_numbers">Format nomor telepon</string>
     <string name="street">Jalan</string>
     <string name="neighborhood">Nomor apartemen atau suite</string>

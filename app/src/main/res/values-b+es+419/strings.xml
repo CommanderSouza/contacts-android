@@ -4,8 +4,6 @@
     <string name="phone_storage">Almacenamiento del teléfono</string>
     <string name="phone_storage_hidden">Almacenamiento del teléfono (no visible para otras aplicaciones)</string>
     <string name="search_contacts">Buscar contactos</string>
-    <string name="search_favorites">Buscar favoritos</string>
-    <string name="search_groups">Buscar grupos</string>
     <string name="app_launcher_name">Contactos</string>
     <string name="address">Dirección</string>
     <string name="street">Calle</string>
@@ -23,10 +21,8 @@
     <string name="send_sms_to_group">Enviar SMS a grupo</string>
     <string name="send_email_to_group">Enviar correo electrónico a grupo</string>
     <string name="fields_empty">Al menos 1 campo debe estar completado</string>
-    <string name="must_be_at_edit">Debes estar en el apartado de Editar para modificar un contacto</string>
     <string name="no_contacts_with_emails">No se encontraron contactos con correos electrónicos</string>
     <string name="no_contacts_with_phone_numbers">No se encontraron contactos con números telefónicos</string>
-    <string name="new_contact">Nuevo contacto</string>
     <string name="select_contact">Seleccionar contacto</string>
     <string name="nickname">Apodo</string>
     <string name="select_account">Seleccionar cuenta</string>
@@ -44,5 +40,4 @@
     <string name="show_phone_numbers">Mostrar números telefónicos</string>
     <string name="show_contact_thumbnails">Mostrar miniaturas de contactos</string>
     <string name="format_phone_numbers">Dar formato a números telefónicos</string>
-    <string name="add_number_to_contact">Añadir número al contacto</string>
 </resources>

@@ -13,10 +13,8 @@
     <string name="send_sms_to_group">Gửi tin nhắn SMS đến nhóm</string>
     <string name="send_email_to_group">Gửi email đến nhóm</string>
     <string name="fields_empty">Phải điền ít nhất một trường</string>
-    <string name="must_be_at_edit">Bạn phải ở màn hình Chỉnh sửa để sửa đổi một số liên lạc</string>
     <string name="no_contacts_with_emails">Không tìm thấy liên hệ với e-mail</string>
     <string name="no_contacts_with_phone_numbers">Không tìm thấy liên hệ với số điện thoại</string>
-    <string name="new_contact">Liên hệ mới</string>
     <string name="select_contact">Chọn liên hệ</string>
     <string name="nickname">Tên riêng</string>
     <string name="no_groups">Không có nhóm</string>
@@ -40,18 +38,14 @@
     <string name="no_favorites">Có vẻ như bạn chưa thêm bất kỳ liên hệ yêu thích nào.</string>
     <string name="toggle_favorite">Thích/Bỏ thích</string>
     <string name="search_contacts">Tìm liên hệ</string>
-    <string name="search_favorites">Tìm kiếm yêu thích</string>
-    <string name="search_groups">Tìm kiếm nhóm</string>
     <string name="import_contacts">Nhập liên hệ</string>
     <string name="export_contacts">Xuất liên hệ</string>
     <string name="import_contacts_from_vcf">Nhập liên hệ từ một tệp .vcf</string>
-    <string name="import_contacts_from_vcf_pro">Nhập liên hệ từ tệp .vcf (Pro)</string>
     <string name="export_contacts_to_vcf">Xuất liên hệ thành một tệp .vcf</string>
     <string name="target_contact_source">Nguồn liên hệ mục tiêu</string>
     <string name="include_contact_sources">Bao gồm các nguồn liên hệ</string>
     <string name="filename_without_vcf">Tên tệp (không có .vcf)</string>
     <string name="dialpad">Gọi điện thoại</string>
-    <string name="add_number_to_contact">Thêm số vào liên hệ</string>
     <string name="prefix">Tiền tố</string>
     <string name="suffix">Hậu tố</string>
     <string name="phone_numbers">Số điện thoại</string>
@@ -70,7 +64,6 @@
     </plurals>
     <string name="faq_1_title">Tôi muốn thay đổi những trường hiển thị tại danh bạ. Tôi có thể làm được không\?</string>
     <string name="faq_1_text">Có, tất cả những gì bạn phải làm là vào Cài đặt → Quản lý các trường liên hệ được hiển thị. Ở đó bạn có thể chọn những trường nào sẽ hiển thị. Một số trong số chúng thậm chí còn bị tắt theo mặc định, vì vậy bạn có thể tìm thấy một số cái mới ở đó.</string>
-    <string name="show_private_contacts">Cho phép Fossify Phone, Messages, và Calendar đọc danh bạ</string>
     <string name="street">Đường</string>
     <string name="neighborhood">Số căn hộ hoặc phòng</string>
     <string name="city">Thành phố</string>

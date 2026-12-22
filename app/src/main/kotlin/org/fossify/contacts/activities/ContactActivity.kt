@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.ColorDrawable
@@ -15,8 +16,12 @@ import android.provider.ContactsContract.CommonDataKinds.Email
 import android.provider.ContactsContract.CommonDataKinds.Event
 import android.provider.ContactsContract.CommonDataKinds.Im
 import android.provider.ContactsContract.CommonDataKinds.StructuredPostal
+import android.view.View
 import android.widget.ImageView
+import android.widget.ScrollView
 import android.widget.TextView
+import androidx.core.graphics.ColorUtils
+import androidx.core.view.children
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.DataSource
 import com.bumptech.glide.load.engine.DiskCacheStrategy
@@ -25,13 +30,15 @@ import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions
 import com.bumptech.glide.request.RequestListener
 import com.bumptech.glide.request.RequestOptions
 import com.bumptech.glide.request.target.Target
+import com.google.android.material.appbar.MaterialToolbar
 import org.fossify.commons.dialogs.ConfirmationDialog
 import org.fossify.commons.dialogs.RadioGroupDialog
-import org.fossify.commons.extensions.beGone
-import org.fossify.commons.extensions.beVisible
+import org.fossify.commons.escale.avatarColors
+import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.getContrastColor
 import org.fossify.commons.extensions.getNameLetter
 import org.fossify.commons.extensions.getProperBackgroundColor
+import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.insetsController
 import org.fossify.commons.extensions.launchSendSMSIntent
 import org.fossify.commons.extensions.realScreenSize
@@ -39,7 +46,6 @@ import org.fossify.commons.extensions.sendEmailIntent
 import org.fossify.commons.extensions.setNavigationBarAppearance
 import org.fossify.commons.extensions.showErrorToast
 import org.fossify.commons.helpers.ContactsHelper
-import org.fossify.commons.helpers.letterBackgroundColors
 import org.fossify.commons.models.RadioItem
 import org.fossify.commons.models.contacts.Contact
 import org.fossify.contacts.R
@@ -55,10 +61,16 @@ abstract class ContactActivity : SimpleActivity() {
     protected var originalRingtone: String? = null
     protected var currentContactPhotoPath = ""
 
+    protected abstract val appBar: View
+    protected abstract val toolbar: MaterialToolbar
+    protected abstract val photoShadow: View
+    private var hasPhoto = false
+    private var photoGone = false
+
     override fun onResume() {
         super.onResume()
-        window.insetsController().isAppearanceLightStatusBars = false
         window.setNavigationBarAppearance(getProperBackgroundColor())
+        updateToolbar()
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, resultData: Intent?) {
@@ -87,9 +99,37 @@ abstract class ContactActivity : SimpleActivity() {
         photoView.setImageDrawable(placeholder)
         currentContactPhotoPath = ""
         contact?.photo = null
+        hasPhoto = false
+        updateToolbar()
     }
 
-    fun updateContactPhoto(path: String, photoView: ImageView, bottomShadow: ImageView, bitmap: Bitmap? = null) {
+    /** The toolbar lies on the photo, on the letter instead of it, or on the page once that is scrolled away. */
+    protected fun followPhoto(page: ScrollView, photo: View) {
+        page.setOnScrollChangeListener { _, _, y, _, _ ->
+            val gone = y > photo.height - appBar.height
+            if (gone != photoGone) {
+                photoGone = gone
+                updateToolbar()
+            }
+        }
+    }
+
+    private fun updateToolbar() {
+        val name = contact?.getNameToDisplay().orEmpty()
+        val color = when {
+            photoGone -> getProperTextColor()
+            hasPhoto -> Color.WHITE
+            else -> avatarColors(name).content
+        }
+        appBar.setBackgroundColor(if (photoGone) getProperBackgroundColor() else Color.TRANSPARENT)
+        photoShadow.beVisibleIf(hasPhoto && !photoGone)
+        window.insetsController().isAppearanceLightStatusBars = ColorUtils.calculateLuminance(color) < 0.5
+        toolbar.setNavigationIconTint(color)
+        toolbar.overflowIcon?.mutate()?.setTint(color)
+        toolbar.menu.children.forEach { it.icon?.mutate()?.setTint(color) }
+    }
+
+    fun updateContactPhoto(path: String, photoView: ImageView, bitmap: Bitmap? = null) {
         currentContactPhotoPath = path
 
         if (isDestroyed || isFinishing) {
@@ -117,13 +157,13 @@ abstract class ContactActivity : SimpleActivity() {
                     isFirstResource: Boolean
                 ): Boolean {
                     photoView.background = ColorDrawable(0)
-                    bottomShadow.beVisible()
+                    hasPhoto = true
+                    updateToolbar()
                     return false
                 }
 
                 override fun onLoadFailed(e: GlideException?, model: Any?, target: Target<Drawable>, isFirstResource: Boolean): Boolean {
                     showPhotoPlaceholder(photoView)
-                    bottomShadow.beGone()
                     return true
                 }
             }).into(photoView)
@@ -235,6 +275,7 @@ abstract class ContactActivity : SimpleActivity() {
     }
 
     private fun getBigLetterPlaceholder(name: String): Bitmap {
+        val colors = avatarColors(name)
         val letter = name.getNameLetter()
         val height = resources.getDimension(R.dimen.top_contact_image_height).toInt()
         val bitmap = Bitmap.createBitmap(realScreenSize.x, height, Bitmap.Config.ARGB_8888)
@@ -243,14 +284,14 @@ abstract class ContactActivity : SimpleActivity() {
         view.layout(0, 0, bitmap.width, bitmap.height)
 
         val circlePaint = Paint().apply {
-            color = letterBackgroundColors[Math.abs(name.hashCode()) % letterBackgroundColors.size].toInt()
+            color = colors.background
             isAntiAlias = true
             style = Paint.Style.FILL
         }
 
         val wantedTextSize = bitmap.height / 2f
         val textPaint = Paint().apply {
-            color = circlePaint.color.getContrastColor()
+            color = colors.content
             isAntiAlias = true
             textAlign = Paint.Align.CENTER
             textSize = wantedTextSize

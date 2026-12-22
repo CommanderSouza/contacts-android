@@ -28,24 +28,18 @@
                 tools:src="@drawable/ic_person_vector" />
 
             <ImageView
-                android:id="@+id/contact_photo_bottom_shadow"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/top_shadow_height"
-                android:layout_alignBottom="@+id/contact_photo"
-                android:background="@drawable/gradient_background"
-                android:contentDescription="@null" />
-
-            <ImageView
                 android:id="@+id/contact_toggle_favorite"
                 android:layout_width="@dimen/contact_actions_size"
                 android:layout_height="@dimen/contact_actions_size"
                 android:layout_alignStart="@+id/contact_photo"
                 android:layout_alignBottom="@id/contact_photo"
                 android:layout_margin="@dimen/medium_margin"
-                android:background="?attr/selectableItemBackgroundBorderless"
+                android:background="@drawable/escale_button_background"
+                android:backgroundTint="@color/escale_secondary_container"
                 android:contentDescription="@string/toggle_favorite"
-                android:padding="@dimen/tiny_margin"
+                android:padding="@dimen/normal_margin"
                 android:src="@drawable/ic_star_outline_vector"
+                app:tint="@color/escale_on_secondary_container"
                 android:visibility="gone" />
 
             <LinearLayout
@@ -62,39 +56,36 @@
                     android:id="@+id/contact_send_email"
                     android:layout_width="@dimen/contact_actions_size"
                     android:layout_height="@dimen/contact_actions_size"
-                    android:adjustViewBounds="true"
-                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:background="@drawable/escale_button_background"
+                    android:backgroundTint="@color/escale_secondary_container"
                     android:contentDescription="@string/send_email"
-                    android:paddingStart="@dimen/small_margin"
-                    android:paddingEnd="@dimen/small_margin"
-                    android:scaleType="fitCenter"
-                    android:src="@drawable/ic_mail_vector" />
+                    android:padding="@dimen/normal_margin"
+                    android:src="@drawable/ic_mail_vector"
+                    app:tint="@color/escale_on_secondary_container" />
 
                 <ImageView
                     android:id="@+id/contact_start_call"
                     android:layout_width="@dimen/contact_actions_size"
                     android:layout_height="@dimen/contact_actions_size"
                     android:layout_marginStart="@dimen/normal_margin"
-                    android:adjustViewBounds="true"
-                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:background="@drawable/escale_button_background"
+                    android:backgroundTint="@color/escale_primary"
                     android:contentDescription="@string/call_contact"
-                    android:paddingStart="@dimen/small_margin"
-                    android:paddingEnd="@dimen/small_margin"
-                    android:scaleType="fitCenter"
-                    android:src="@drawable/ic_phone_vector" />
+                    android:padding="@dimen/normal_margin"
+                    android:src="@drawable/ic_phone_vector"
+                    app:tint="@color/escale_on_primary" />
 
                 <ImageView
                     android:id="@+id/contact_send_sms"
                     android:layout_width="@dimen/contact_actions_size"
                     android:layout_height="@dimen/contact_actions_size"
                     android:layout_marginStart="@dimen/normal_margin"
-                    android:adjustViewBounds="true"
-                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:background="@drawable/escale_button_background"
+                    android:backgroundTint="@color/escale_secondary_container"
                     android:contentDescription="@string/send_sms"
-                    android:paddingStart="@dimen/small_margin"
-                    android:paddingEnd="@dimen/small_margin"
-                    android:scaleType="fitCenter"
-                    android:src="@drawable/ic_sms_vector" />
+                    android:padding="@dimen/normal_margin"
+                    android:src="@drawable/ic_sms_vector"
+                    app:tint="@color/escale_on_secondary_container" />
 
             </LinearLayout>
 

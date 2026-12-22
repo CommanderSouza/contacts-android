@@ -1,46 +1,46 @@
-# Fossify Contacts
-<img alt="Logo" src="graphics/icon.webp" width="120" />
+# Contacts
 
-<a href='https://play.google.com/store/apps/details?id=org.fossify.contacts'><img alt='Get it on Google Play' src='https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png' height=80/></a> <a href="https://f-droid.org/packages/org.fossify.contacts/"><img src="https://fdroid.gitlab.io/artwork/badge/get-it-on-en.svg" alt="Get it on F-Droid" height=80/></a> <a href="https://apt.izzysoft.de/fdroid/index/apk/org.fossify.contacts"><img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png" alt="Get it on IzzyOnDroid" height=80/></a>
+Contacts is the address book of an Android phone. It is a fork of
+[Fossify Contacts](https://github.com/FossifyOrg/Contacts), made to look and work as one with
+[Escale](https://git.disroot.org/souzaricardo/escale), a launcher, and
+[Phone](https://git.disroot.org/souzaricardo/phone-android). It does not use the network.
 
-Introducing Fossify Contacts - the next evolution in contact management. Poised to redefine how you manage your contacts, our app combines simplicity with advanced features, tailored for both personal and professional use.  
+<img src="docs/screenshot.png" alt="Contacts: the list, and one contact in the dark theme" width="620">
 
-🔍 **SMART SEARCH & FIELD CUSTOMIZATION:**  
-Locate contacts quickly with our intelligent search feature. Customize visible fields, enjoy a user-friendly interface, and find contacts effortlessly, saving time and enhancing productivity.
+## Features
 
-✉️ **GROUP MANAGEMENT & COMMUNICATION:**  
-Effortlessly manage contact groups for streamlined communication. Our app facilitates easy grouping for batch emails or SMS, with features to create favorite lists and rename groups, enhancing your organizational capabilities.
+- **Contacts, favorites and groups**, from every account on the phone, sorted, filtered and searched as you like.
+- **Private contacts**, kept inside this app. If you allow it in the settings, Phone and Escale's search know them
+  too, and no other app does.
+- **Every field**: numbers, addresses, birthdays, notes, websites, messengers, a ringtone, a photo.
+- **Merging** of duplicates, and import and export as vCard, by hand or on a schedule.
+- **Colours and corners** from Escale when it is the launcher, else the phone's dynamic colours.
 
-🔄 **RELIABLE BACKUP & EXPORT OPTIONS:**  
-Ensure your contacts are always safe with our reliable backup system. Seamlessly export or import contacts in vCard format, making data migration and backup a breeze.
+What differs from Fossify Contacts: the look above, Material Symbols icons, a new icon and name, and no colour
+settings, donation pages or rating prompts. Private contacts are shared by certificate, not by package name. The rest
+follows its releases.
 
-🌐 **OPEN-SOURCE TRANSPARENCY:**  
-Built on an open-source platform, Fossify Contacts champions transparency and user trust. Access our code on GitHub and become part of a community that values privacy, openness, and collaborative improvement.
+## Build
 
-🖼️ **PERSONALIZED USER EXPERIENCE:**  
-Customize your contact management with ease. Our app offers flexible settings and design options, allowing you to tailor the interface to your liking. Sort contacts, choose themes, and personalize your experience for maximum convenience.
+```sh
+git clone --recurse-submodules https://git.disroot.org/souzaricardo/contacts-android.git
+cd contacts-android
+mise exec -- gradle assembleDebug
+```
 
-🔋 **EFFICIENT & LIGHTWEIGHT:**  
-Optimized for performance, Fossify Contacts is designed to be light on your device's resources. It not only organizes your contacts efficiently but also contributes to longer battery life, ensuring smooth operation.
+`commons/` is [escale-commons](https://git.disroot.org/souzaricardo/escale-commons), a fork of Fossify's shared
+library, built together with the app. `fish tools/release.fish` publishes the version in `gradle.properties`,
+signed with the key in `~/.secrets/`.
 
-🚀 **ADVANCED SYNCHRONIZATION:**  
-Whether you choose to store your contacts locally or prefer syncing them across devices using different means, our app ensures a smooth, efficient, and secure management experience.
+## License
 
-🔐 **PRIVACY-FIRST APPROACH:**  
-Your contact information remains confidential with Fossify Contacts. We prioritize your privacy, ensuring your data is never shared with third-party apps.
+GPL-3.0-or-later. See [LICENSE](LICENSE).
 
-🌙 **MODERN DESIGN & USER-FRIENDLY INTERFACE:**  
-Enjoy a clean, modern design with a user-friendly interface. The app features material design themes and a supports dynamic theming, providing a visually appealing and comfortable user experience.
+## Credits
 
-Download the app now and elevate your contact management to new heights. Your journey to efficient, secure, and intuitive contact organization begins here.
-
-➡️ Explore more Fossify apps: https://www.fossify.org<br>
-➡️ Open-Source Code: https://www.github.com/FossifyOrg<br>
-➡️ Join the community on Reddit: https://www.reddit.com/r/Fossify<br>
-➡️ Connect on Telegram: https://t.me/Fossify
-
-<div align="center">
-<img alt="App image" src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_en-US.png" width="30%">
-<img alt="App image" src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_en-US.png" width="30%">
-<img alt="App image" src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_en-US.png" width="30%">
-</div>
+- [Fossify Contacts and Commons](https://github.com/FossifyOrg) (GPL-3.0) by Naveen Singh and everyone who
+  helps: nearly all of this app.
+- [Simple Contacts](https://github.com/SimpleMobileTools/Simple-Contacts) (GPL-3.0) by Tibor Kaputa: where
+  Fossify's began.
+- [Material Symbols](https://github.com/google/material-design-icons) (Apache-2.0): the icons.
+- The libraries both use are listed in the app, under About, Third-party licences.

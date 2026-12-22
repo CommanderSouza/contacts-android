@@ -20,13 +20,11 @@
     <string name="send_sms_to_group">Send SMS to group</string>
     <string name="send_email_to_group">Send email to group</string>
     <string name="fields_empty">At least 1 field has to be filled out</string>
-    <string name="must_be_at_edit">You must be at the Edit screen to modify a contact</string>
 
     <!-- Placeholders -->
     <string name="no_contacts_with_emails">No contacts with emails have been found</string>
     <string name="no_contacts_with_phone_numbers">No contacts with phone numbers have been found</string>
 
-    <string name="new_contact">New contact</string>
     <string name="select_contact">Select contact</string>
     <string name="nickname">Nickname</string>
     <string name="select_account">Select account</string>
@@ -54,7 +52,7 @@
     <string name="manage_shown_contact_fields">Manage shown contact fields</string>
     <string name="contacts">Contacts</string>
     <string name="show_only_contacts_with_numbers">Show only contacts with phone numbers</string>
-    <string name="show_private_contacts">Show private contacts to Fossify Phone, Messages, and Calendar</string>
+    <string name="show_private_contacts">Share private contacts with Phone and Escale</string>
     <string name="merge_duplicate_contacts">Merge duplicate contacts</string>
 
     <!-- Favorites -->
@@ -63,14 +61,11 @@
 
     <!-- Search -->
     <string name="search_contacts">Search contacts</string>
-    <string name="search_favorites">Search favorites</string>
-    <string name="search_groups">Search groups</string>
 
     <!-- Export / Import -->
     <string name="import_contacts">Import contacts</string>
     <string name="export_contacts">Export contacts</string>
     <string name="import_contacts_from_vcf">Import contacts from a .vcf file</string>
-    <string name="import_contacts_from_vcf_pro">Import contacts from a .vcf file (Pro)</string>
     <string name="export_contacts_to_vcf">Export contacts to a .vcf file</string>
     <string name="target_contact_source">Target contact source</string>
     <string name="include_contact_sources">Include contact sources</string>
@@ -78,7 +73,6 @@
 
     <!-- Dialpad -->
     <string name="dialpad">Dialpad</string>
-    <string name="add_number_to_contact">Add number to contact</string>
 
     <!-- Visible fields -->
     <string name="prefix">Prefix</string>
@@ -106,8 +100,4 @@
     <!-- FAQ -->
     <string name="faq_1_title">I want to change what fields are visible at contacts. Can I do it?</string>
     <string name="faq_1_text">Yes, all you have to do is go in Settings -> Manage shown contact fields. There you can select what fields should be visible. Some of them are even disabled by default, so you might find some new ones there.</string>
-    <!--
-        Haven't found some strings? There's more at
-        https://github.com/FossifyOrg/Commons/tree/master/commons/src/main/res
-    -->
 </resources>

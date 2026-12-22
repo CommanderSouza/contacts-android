@@ -41,6 +41,9 @@ class ViewContactActivity : ContactActivity() {
     private var duplicateInitialized = false
     private val mergeDuplicate: Boolean get() = config.mergeDuplicateContacts
     private val binding by viewBinding(ActivityViewContactBinding::inflate)
+    override val appBar get() = binding.contactAppbar
+    override val toolbar get() = binding.contactToolbar
+    override val photoShadow get() = binding.contactPhotoTopShadow
 
     companion object {
         private const val COMPARABLE_PHONE_NUMBER_LENGTH = 9
@@ -50,14 +53,11 @@ class ViewContactActivity : ContactActivity() {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
 
-        if (checkAppSideloading()) {
-            return
-        }
-
         setupEdgeToEdge(padBottomSystem = listOf(binding.contactScrollview))
 
         showFields = config.showContactFields
         setupMenu()
+        followPhoto(binding.contactScrollview, binding.contactPhoto)
     }
 
     override fun onResume() {
@@ -201,9 +201,8 @@ class ViewContactActivity : ContactActivity() {
 
         if (contact!!.photoUri.isEmpty() && contact!!.photo == null) {
             showPhotoPlaceholder(binding.contactPhoto)
-            binding.contactPhotoBottomShadow.beGone()
         } else {
-            updateContactPhoto(contact!!.photoUri, binding.contactPhoto, binding.contactPhotoBottomShadow, contact!!.photo)
+            updateContactPhoto(contact!!.photoUri, binding.contactPhoto, contact!!.photo)
             val options = RequestOptions()
                 .transform(FitCenter(), RoundedCorners(resources.getDimension(org.fossify.commons.R.dimen.normal_margin).toInt()))
 

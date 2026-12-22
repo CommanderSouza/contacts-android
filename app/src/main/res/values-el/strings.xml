@@ -13,10 +13,8 @@
     <string name="send_sms_to_group">Αποστολή SMS σε ομάδες</string>
     <string name="send_email_to_group">Αποστολή email σε ομάδες</string>
     <string name="fields_empty">Τουλάχιστον 1 πεδίο πρέπει να συμπληρωθεί</string>
-    <string name="must_be_at_edit">Πρέπει να είστε στην οθόνη "Επεξεργασία" για να τροποποιήσετε μια επαφή</string>
     <string name="no_contacts_with_emails">Δεν βρέθηκαν Επαφές με emails</string>
     <string name="no_contacts_with_phone_numbers">Δεν βρέθηκαν Επαφές με αριθμό τηλεφώνου</string>
-    <string name="new_contact">Νέα επαφή</string>
     <string name="select_contact">Επιλογή επαφής</string>
     <string name="nickname">Ψευδώνυμο</string>
     <string name="no_groups">Δεν υπάρχουν ομάδες</string>
@@ -40,18 +38,14 @@
     <string name="no_favorites">Φαίνεται ότι δεν έχετε προσθέσει αγαπημένες επαφές ακόμη.</string>
     <string name="toggle_favorite">Εναλλαγή κατάστασης αγαπημένου</string>
     <string name="search_contacts">Αναζήτηση επαφών</string>
-    <string name="search_favorites">Αναζήτηση αγαπημένων</string>
-    <string name="search_groups">Αναζήτηση ομάδων</string>
     <string name="import_contacts">Εισαγωγή επαφών</string>
     <string name="export_contacts">Εξαγωγή επαφών</string>
     <string name="import_contacts_from_vcf">Εισαγωγή επαφών από .vcf αρχείο</string>
-    <string name="import_contacts_from_vcf_pro">Εισαγωγή επαφών από .vcf αρχείο (Pro)</string>
     <string name="export_contacts_to_vcf">Εξαγωγή επαφών σε .vcf αρχείο</string>
     <string name="target_contact_source">Προορισμός πηγής επαφής</string>
     <string name="include_contact_sources">Συμπερίληψη πηγών επαφών</string>
     <string name="filename_without_vcf">Όνομα αρχείου (εκτός .vcf)</string>
     <string name="dialpad">Πληκτρολόγιο κλήσης</string>
-    <string name="add_number_to_contact">Προσθήκη αριθμού στις επαφές</string>
     <string name="prefix">Πρόθεμα</string>
     <string name="suffix">Κατάληξη</string>
     <string name="phone_numbers">Αριθμοί Τηλεφώνων</string>
@@ -79,7 +73,6 @@
     <string name="format_phone_numbers">Μορφοποίηση αριθμών τηλεφώνου</string>
     <string name="neighborhood">Αριθμός οικείας</string>
     <string name="region">Γεωγραφικό Διαμέρισμα</string>
-    <string name="show_private_contacts">Εμφάνιση ιδιωτικών επαφών στις εφαρμογές Fossify Phone, Messages και Calendar</string>
     <string name="emails">Emails</string>
     <string name="structured_addresses">Δομημένες διευθύνσεις (λειτουργία επεξεργασίας)</string>
 </resources>
