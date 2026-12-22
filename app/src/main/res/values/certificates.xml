@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- SHA-256 of the certificate that signs local.phone.android -->
-    <string-array name="phone_certificate" translatable="false">
+    <!-- SHA-256 of the certificates that sign local.phone.android and local.messages.android -->
+    <string-array name="reader_certificates" translatable="false">
         <item>11404ee08c9004191a48fbcdff7c491212447671963764bc3ef4b5e5557d6c35</item>
+        <item>18ef9885553208fa2ab86093eec95167411d67d7d6ce2fa5256ea38f842019a5</item>
     </string-array>
 </resources>

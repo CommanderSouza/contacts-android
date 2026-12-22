@@ -314,25 +314,10 @@ class EditContactActivity : ContactActivity() {
             it.applyColorFilter(textColor)
         }
 
-        val properPrimaryColor = getProperPrimaryColor()
         arrayOf(
             binding.contactNumbersAddNew, binding.contactEmailsAddNew, binding.contactAddressesAddNew, binding.contactImsAddNew, binding.contactEventsAddNew,
             binding.contactWebsitesAddNew, binding.contactGroupsAddNew
-        ).forEach {
-            it.applyColorFilter(properPrimaryColor)
-        }
-
-        arrayOf(
-            binding.contactNumbersAddNew.background,
-            binding.contactEmailsAddNew.background,
-            binding.contactAddressesAddNew.background,
-            binding.contactImsAddNew.background,
-            binding.contactEventsAddNew.background,
-            binding.contactWebsitesAddNew.background,
-            binding.contactGroupsAddNew.background
-        ).forEach {
-            it.applyColorFilter(textColor)
-        }
+        ).forEach { it.setTonalColors() }
 
         binding.contactToggleFavorite.setOnClickListener { toggleFavorite() }
         binding.contactPhoto.setOnClickListener { trySetPhoto() }
@@ -362,8 +347,8 @@ class EditContactActivity : ContactActivity() {
         }
 
         updateTextColors(binding.contactScrollview)
-        numberViewToColor?.setTextColor(properPrimaryColor)
-        emailViewToColor?.setTextColor(properPrimaryColor)
+        numberViewToColor?.setTextColor(getProperPrimaryColor())
+        emailViewToColor?.setTextColor(getProperPrimaryColor())
         wasActivityInitialized = true
 
         binding.contactToolbar.menu.apply {
@@ -825,8 +810,7 @@ class EditContactActivity : ContactActivity() {
 
                 contactEventRemove.apply {
                     beVisible()
-                    applyColorFilter(getProperPrimaryColor())
-                    background.applyColorFilter(getProperTextColor())
+                    setTonalColors()
                     setOnClickListener {
                         resetContactEvent(contactEvent, this)
                     }
@@ -862,8 +846,7 @@ class EditContactActivity : ContactActivity() {
 
                 contactGroupRemove.apply {
                     beVisible()
-                    applyColorFilter(getProperPrimaryColor())
-                    background.applyColorFilter(getProperTextColor())
+                    setTonalColors()
                     setOnClickListener {
                         removeGroup(group.id!!)
                     }
@@ -1012,8 +995,7 @@ class EditContactActivity : ContactActivity() {
         }
 
         eventHolder.contactEventRemove.apply {
-            applyColorFilter(getProperPrimaryColor())
-            background.applyColorFilter(getProperTextColor())
+            setTonalColors()
             setOnClickListener {
                 resetContactEvent(eventField, this@apply)
             }
@@ -1770,5 +1752,10 @@ class EditContactActivity : ContactActivity() {
                 }
             }
         }
+    }
+
+    private fun ImageView.setTonalColors() {
+        applyColorFilter(getColor(org.fossify.commons.R.color.escale_on_secondary_container))
+        background.applyColorFilter(getColor(org.fossify.commons.R.color.escale_secondary_container))
     }
 }

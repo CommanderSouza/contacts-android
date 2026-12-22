@@ -2,16 +2,17 @@
 
 Contacts is the address book of an Android phone. It is a fork of
 [Fossify Contacts](https://github.com/FossifyOrg/Contacts), made to look and work as one with
-[Escale](https://git.disroot.org/souzaricardo/escale), a launcher, and
-[Phone](https://git.disroot.org/souzaricardo/phone-android). It does not use the network.
+[Escale](https://git.disroot.org/souzaricardo/escale), a launcher,
+[Phone](https://git.disroot.org/souzaricardo/phone-android) and
+[Messages](https://git.disroot.org/souzaricardo/messages-android). It does not use the network.
 
 <img src="docs/screenshot.png" alt="Contacts: the list, and one contact in the dark theme" width="620">
 
 ## Features
 
 - **Contacts, favorites and groups**, from every account on the phone, sorted, filtered and searched as you like.
-- **Private contacts**, kept inside this app. If you allow it in the settings, Phone and Escale's search know them
-  too, and no other app does.
+- **Private contacts**, kept inside this app. If you allow it in the settings, Phone, Messages and Escale's
+  search know them too, and no other app does.
 - **Every field**: numbers, addresses, birthdays, notes, websites, messengers, a ringtone, a photo.
 - **Merging** of duplicates, and import and export as vCard, by hand or on a schedule.
 - **Colours and corners** from Escale when it is the launcher, else the phone's dynamic colours.

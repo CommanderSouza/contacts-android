@@ -3,10 +3,10 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:installLocation="auto">
 
-    <!-- Phone alone, known by its signing certificate, reads the contacts kept in this app -->
+    <!-- Phone and Messages alone, known by their signing certificates, read the contacts kept in this app -->
     <permission
         android:name="${applicationId}.permission.READ_PRIVATE_CONTACTS"
-        android:knownCerts="@array/phone_certificate"
+        android:knownCerts="@array/reader_certificates"
         android:protectionLevel="signature|knownSigner" />
 
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
