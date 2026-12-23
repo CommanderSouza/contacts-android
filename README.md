@@ -2,9 +2,9 @@
 
 Contacts is the address book of an Android phone. It is a fork of
 [Fossify Contacts](https://github.com/FossifyOrg/Contacts), made to look and work as one with
-[Escale](https://git.disroot.org/souzaricardo/escale), a launcher,
-[Phone](https://git.disroot.org/souzaricardo/phone-android) and
-[Messages](https://git.disroot.org/souzaricardo/messages-android). It does not use the network.
+[Escale](https://github.com/CommanderSouza/escale), a launcher,
+[Phone](https://github.com/CommanderSouza/phone-android) and
+[Messages](https://github.com/CommanderSouza/messages-android). It does not use the network.
 
 <img src="docs/screenshot.png" alt="Contacts: the list, and one contact in the dark theme" width="620">
 
@@ -24,12 +24,12 @@ follows its releases.
 ## Build
 
 ```sh
-git clone --recurse-submodules https://git.disroot.org/souzaricardo/contacts-android.git
+git clone --recurse-submodules https://github.com/CommanderSouza/contacts-android.git
 cd contacts-android
 mise exec -- gradle assembleDebug
 ```
 
-`commons/` is [escale-commons](https://git.disroot.org/souzaricardo/escale-commons), a fork of Fossify's shared
+`commons/` is [escale-commons](https://github.com/CommanderSouza/escale-commons), a fork of Fossify's shared
 library, built together with the app. `fish tools/release.fish` publishes the version in `gradle.properties`,
 signed with the key in `~/.secrets/`.
 
