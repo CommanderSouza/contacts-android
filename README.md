@@ -6,7 +6,7 @@ Contacts is the address book of an Android phone. It is a fork of
 [Phone](https://github.com/CommanderSouza/phone-android) and
 [Messages](https://github.com/CommanderSouza/messages-android). It does not use the network.
 
-<img src="docs/screenshot.png" alt="Contacts: the list, and one contact in the dark theme" width="620">
+<img src="docs/screenshot.png" alt="Contacts: the list, and the settings in the dark theme" width="480">
 
 ## Features
 
