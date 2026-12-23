@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.android)
     alias(libs.plugins.ksp)
     alias(libs.plugins.detekt)
+    id("io.github.takahirom.roborazzi")
 }
 
 // The release key lives outside the repo and the cloud: ~/.secrets/contacts-android.jks, its
@@ -74,6 +75,17 @@ android {
         targetCompatibility = currentJavaVersionFromLibs
     }
 
+    testOptions {
+        unitTests {
+            // Robolectric draws the screenshot tests with the app's own resources.
+            isIncludeAndroidResources = true
+            all {
+                it.jvmArgs("--add-exports=java.base/jdk.internal.access=ALL-UNNAMED", "--add-opens=java.base/java.io=ALL-UNNAMED")
+                it.maxHeapSize = "2g"
+            }
+        }
+    }
+
     dependenciesInfo {
         includeInApk = false
     }
@@ -123,4 +135,9 @@ dependencies {
     implementation(libs.bundles.room)
     ksp(libs.androidx.room.compiler)
     detektPlugins(libs.compose.detekt)
+
+    // Screenshot tests of the main screens (src/test/screenshots), drawn on the JVM.
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.17")
+    testImplementation("io.github.takahirom.roborazzi:roborazzi:1.83.0")
 }
