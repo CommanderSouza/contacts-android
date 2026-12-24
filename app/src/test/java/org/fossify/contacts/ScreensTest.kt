@@ -8,13 +8,16 @@ import android.content.Context
 import android.os.Looper
 import android.provider.ContactsContract.CommonDataKinds.Phone
 import androidx.test.core.app.ApplicationProvider
+import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureRoboImage
+import com.github.takahirom.roborazzi.captureScreenRoboImage
 import org.fossify.commons.extensions.contactsDB
 import org.fossify.commons.models.PhoneNumber
 import org.fossify.commons.models.contacts.Email
 import org.fossify.commons.models.contacts.LocalContact
 import org.fossify.contacts.activities.MainActivity
 import org.fossify.contacts.activities.SettingsActivity
+import org.fossify.contacts.extensions.config
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -43,10 +46,13 @@ class ScreensTest(private val dark: Boolean, private val corner: Int) {
         SampleLook.use(context, corner)
         val people = listOf("Ana Lima", "Bruno Costa", "Carla Souza", "Daniel Rocha", "Elisa Martins", "Felipe Alves", "Gabriela Dias", "Hugo Pereira")
         // Room refuses the main thread.
-        kotlin.concurrent.thread { people.forEachIndexed { i, n ->
+        kotlin.concurrent.thread {
+            // The database outlives a test.
+            context.contactsDB.getContacts().forEach { context.contactsDB.deleteContactId(it.id!!) }
+            people.forEachIndexed { i, n ->
             val (first, last) = n.split(" ")
             val number = "+55 35 99${i}12-34${i}5"
-            context.contactsDB.insertOrUpdate(
+            val id = context.contactsDB.insertOrUpdate(
                 LocalContact(
                     null, "", first, "", last, "", "", null, "",
                     arrayListOf(PhoneNumber(number, Phone.TYPE_MOBILE, "", number.filter(Char::isDigit))),
@@ -54,8 +60,12 @@ class ScreensTest(private val dark: Boolean, private val corner: Int) {
                     arrayListOf(), "", arrayListOf(), "", "", arrayListOf(), arrayListOf(), null,
                 ),
             )
+            if (i == 0) ana = id.toInt()
         } }.join()
     }
+
+    /** The first made-up contact, for the contact screens. */
+    private var ana = 0
 
     private fun settle() = repeat(40) { shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(100)); Thread.sleep(60) }
 
@@ -78,6 +88,39 @@ class ScreensTest(private val dark: Boolean, private val corner: Int) {
 
     @Test
     fun contacts() = shoot("contacts", Robolectric.buildActivity(MainActivity::class.java).setup().get())
+
+    private fun contact(activity: Class<out Activity>) = Robolectric.buildActivity(
+        activity,
+        android.content.Intent(context, activity).putExtra(org.fossify.commons.helpers.CONTACT_ID, ana).putExtra(org.fossify.commons.helpers.IS_PRIVATE, true),
+    ).setup().get()
+
+    @Test
+    fun view() = shoot("view", contact(org.fossify.contacts.activities.ViewContactActivity::class.java))
+
+    @Test
+    fun edit() = shoot("edit", contact(org.fossify.contacts.activities.EditContactActivity::class.java))
+
+    /** The groups tab; the tab last used opens first, and groups is the third. */
+    private fun groupsTab(): Activity {
+        context.config.defaultTab = org.fossify.commons.helpers.TAB_LAST_USED
+        context.config.lastUsedViewPagerPage = 2
+        return Robolectric.buildActivity(MainActivity::class.java).setup().get()
+    }
+
+    /** There are no groups: the empty state. */
+    @Test
+    fun groups() = shoot("groups", groupsTab())
+
+    /** The empty state's button opens the dialog for a new group. */
+    @OptIn(ExperimentalRoborazziApi::class)
+    @Test
+    fun newGroup() {
+        val activity = groupsTab()
+        settle()
+        activity.findViewById<android.view.View>(R.id.groups_fragment).findViewById<android.view.View>(R.id.fragment_placeholder_2).performClick()
+        settle()
+        captureScreenRoboImage("src/test/screenshots/new_group_$name.png")
+    }
 
     @Test
     fun settings() = shoot("settings", Robolectric.buildActivity(SettingsActivity::class.java).setup().get())
