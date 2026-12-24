@@ -28,6 +28,7 @@ import org.fossify.contacts.databinding.*
 import org.fossify.contacts.dialogs.ChooseSocialDialog
 import org.fossify.contacts.dialogs.ManageVisibleFieldsDialog
 import org.fossify.contacts.extensions.*
+import org.fossify.contacts.helpers.EscaleDetails
 import org.fossify.contacts.helpers.*
 import java.util.Locale
 
@@ -278,6 +279,7 @@ class ViewContactActivity : ContactActivity() {
         setupRingtone()
         setupOrganization()
         updateTextColors(binding.contactScrollview)
+        EscaleDetails.style(binding.contactHolder)
     }
 
     private fun launchEditContact(contact: Contact, editExactContact: Boolean) {
