@@ -31,11 +31,11 @@ fun Context.getCachePhotoUri(file: File = getCachePhoto()) = FileProvider.getUri
 fun Context.getPackageDrawable(packageName: String): Drawable {
     return resources.getDrawable(
         when (packageName) {
-            TELEGRAM_PACKAGE -> R.drawable.ic_telegram_rect_vector
-            SIGNAL_PACKAGE -> R.drawable.ic_signal_rect_vector
-            WHATSAPP_PACKAGE -> R.drawable.ic_whatsapp_rect_vector
-            VIBER_PACKAGE -> R.drawable.ic_viber_rect_vector
-            else -> R.drawable.ic_threema_rect_vector
+            TELEGRAM_PACKAGE -> R.drawable.ic_telegram_vector
+            SIGNAL_PACKAGE -> R.drawable.ic_signal_vector
+            WHATSAPP_PACKAGE -> R.drawable.ic_whatsapp_vector
+            VIBER_PACKAGE -> R.drawable.ic_viber_vector
+            else -> R.drawable.ic_threema_vector
         }, theme
     )
 }

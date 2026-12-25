@@ -49,43 +49,60 @@
                 android:layout_alignEnd="@+id/contact_photo"
                 android:layout_alignBottom="@id/contact_photo"
                 android:gravity="bottom|end"
+                android:orientation="vertical"
                 android:paddingEnd="@dimen/medium_margin"
                 android:paddingBottom="@dimen/medium_margin">
 
-                <ImageView
-                    android:id="@+id/contact_send_email"
-                    android:layout_width="@dimen/contact_actions_size"
-                    android:layout_height="@dimen/contact_actions_size"
-                    android:background="@drawable/escale_button_background"
-                    android:backgroundTint="@color/escale_secondary_container"
-                    android:contentDescription="@string/send_email"
-                    android:padding="@dimen/normal_margin"
-                    android:src="@drawable/ic_mail_vector"
-                    app:tint="@color/escale_on_secondary_container" />
+                <LinearLayout
+                    android:id="@+id/contact_messengers_holder"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/normal_margin"
+                    android:divider="@drawable/contact_actions_gap"
+                    android:showDividers="middle"
+                    android:visibility="gone" />
 
-                <ImageView
-                    android:id="@+id/contact_start_call"
-                    android:layout_width="@dimen/contact_actions_size"
-                    android:layout_height="@dimen/contact_actions_size"
-                    android:layout_marginStart="@dimen/normal_margin"
-                    android:background="@drawable/escale_button_background"
-                    android:backgroundTint="@color/escale_primary"
-                    android:contentDescription="@string/call_contact"
-                    android:padding="@dimen/normal_margin"
-                    android:src="@drawable/ic_phone_vector"
-                    app:tint="@color/escale_on_primary" />
+                <LinearLayout
+                    android:id="@+id/contact_call_actions_holder"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:divider="@drawable/contact_actions_gap"
+                    android:showDividers="middle">
 
-                <ImageView
-                    android:id="@+id/contact_send_sms"
-                    android:layout_width="@dimen/contact_actions_size"
-                    android:layout_height="@dimen/contact_actions_size"
-                    android:layout_marginStart="@dimen/normal_margin"
-                    android:background="@drawable/escale_button_background"
-                    android:backgroundTint="@color/escale_secondary_container"
-                    android:contentDescription="@string/send_sms"
-                    android:padding="@dimen/normal_margin"
-                    android:src="@drawable/ic_sms_vector"
-                    app:tint="@color/escale_on_secondary_container" />
+                    <ImageView
+                        android:id="@+id/contact_send_email"
+                        android:layout_width="@dimen/contact_actions_size"
+                        android:layout_height="@dimen/contact_actions_size"
+                        android:background="@drawable/escale_button_background"
+                        android:backgroundTint="@color/escale_secondary_container"
+                        android:contentDescription="@string/send_email"
+                        android:padding="@dimen/normal_margin"
+                        android:src="@drawable/ic_mail_vector"
+                        app:tint="@color/escale_on_secondary_container" />
+
+                    <ImageView
+                        android:id="@+id/contact_start_call"
+                        android:layout_width="@dimen/contact_actions_size"
+                        android:layout_height="@dimen/contact_actions_size"
+                        android:background="@drawable/escale_button_background"
+                        android:backgroundTint="@color/escale_primary"
+                        android:contentDescription="@string/call_contact"
+                        android:padding="@dimen/normal_margin"
+                        android:src="@drawable/ic_phone_vector"
+                        app:tint="@color/escale_on_primary" />
+
+                    <ImageView
+                        android:id="@+id/contact_send_sms"
+                        android:layout_width="@dimen/contact_actions_size"
+                        android:layout_height="@dimen/contact_actions_size"
+                        android:background="@drawable/escale_button_background"
+                        android:backgroundTint="@color/escale_secondary_container"
+                        android:contentDescription="@string/send_sms"
+                        android:padding="@dimen/normal_margin"
+                        android:src="@drawable/ic_sms_vector"
+                        app:tint="@color/escale_on_secondary_container" />
+
+                </LinearLayout>
 
             </LinearLayout>
 

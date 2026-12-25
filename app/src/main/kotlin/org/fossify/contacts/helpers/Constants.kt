@@ -1,8 +1,13 @@
 package org.fossify.contacts.helpers
 
+import org.fossify.commons.helpers.SIGNAL_PACKAGE
 import org.fossify.commons.helpers.TAB_CONTACTS
 import org.fossify.commons.helpers.TAB_FAVORITES
 import org.fossify.commons.helpers.TAB_GROUPS
+import org.fossify.commons.helpers.TELEGRAM_PACKAGE
+import org.fossify.commons.helpers.THREEMA_PACKAGE
+import org.fossify.commons.helpers.VIBER_PACKAGE
+import org.fossify.commons.helpers.WHATSAPP_PACKAGE
 import org.joda.time.DateTime
 
 const val GROUP = "group"
@@ -59,6 +64,15 @@ const val VIBER = "viber"
 const val TELEGRAM = "telegram"
 const val THREEMA = "threema"
 
+/** The app that keeps the contacts of this source, when it is a messenger. */
+fun getMessengerPackage(source: String) = when (source.lowercase()) {
+    WHATSAPP -> WHATSAPP_PACKAGE
+    SIGNAL -> SIGNAL_PACKAGE
+    VIBER -> VIBER_PACKAGE
+    TELEGRAM -> TELEGRAM_PACKAGE
+    THREEMA -> THREEMA_PACKAGE
+    else -> null
+}
 
 // 6 am is the hardcoded automatic backup time, intervals shorter than 1 day are not yet supported.
 fun getNextAutoBackupTime(): DateTime {

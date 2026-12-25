@@ -8,14 +8,14 @@
     android:background="?attr/selectableItemBackground"
     android:padding="@dimen/medium_margin">
 
-    <com.google.android.material.imageview.ShapeableImageView
+    <ImageView
         android:id="@+id/item_social_image"
         android:layout_width="@dimen/normal_icon_size"
         android:layout_height="@dimen/normal_icon_size"
-        android:padding="@dimen/small_margin"
-        android:scaleType="centerCrop"
-        app:shapeAppearanceOverlay="@style/roundedImageView"
-        tools:src="@drawable/ic_whatsapp_rect_vector" />
+        android:contentDescription="@null"
+        android:padding="@dimen/normal_margin"
+        app:tint="@color/escale_primary"
+        tools:src="@drawable/ic_whatsapp_vector" />
 
     <org.fossify.commons.views.MyTextView
         android:id="@+id/item_social_label"

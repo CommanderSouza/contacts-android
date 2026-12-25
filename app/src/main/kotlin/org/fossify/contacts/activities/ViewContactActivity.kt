@@ -11,6 +11,7 @@ import android.provider.ContactsContract
 import android.view.View
 import android.view.WindowManager
 import android.widget.RelativeLayout
+import androidx.core.view.children
 import androidx.core.view.isVisible
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.FitCenter
@@ -48,6 +49,7 @@ class ViewContactActivity : ContactActivity() {
 
     companion object {
         private const val COMPARABLE_PHONE_NUMBER_LENGTH = 9
+        private const val MESSENGER_TAG = "messenger"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -274,6 +276,7 @@ class ViewContactActivity : ContactActivity() {
         setupEvents()
         setupWebsites()
         setupGroups()
+        setupMessengers()
         setupContactSources()
         setupNotes()
         setupRingtone()
@@ -607,22 +610,53 @@ class ViewContactActivity : ContactActivity() {
         }
     }
 
+    /** The contact and, when merging, its duplicates, each with the name of the source it is kept in. */
+    private fun getNamedSources(): List<Pair<Contact, String>> {
+        val contacts = if (mergeDuplicate) listOf(contact!!) + duplicateContacts else listOf(contact!!)
+        return contacts
+            .map { it to getPublicContactSourceSync(it.source, contactSources) }
+            .sortedBy { (_, source) -> source.lowercase(Locale.getDefault()) }
+    }
+
+    /**
+     * The messengers which know this contact, as buttons beside those for calling and texting, or in
+     * a row above them when they don't all fit.
+     */
+    private fun setupMessengers() {
+        val row = binding.contactCallActionsHolder
+        val rowAbove = binding.contactMessengersHolder
+        arrayOf(row, rowAbove).forEach { holder ->
+            holder.children.filter { it.tag == MESSENGER_TAG }.toList().forEach(holder::removeView)
+        }
+
+        val messengers = getNamedSources().filter { (_, source) -> getMessengerPackage(source) != null }.groupBy { (_, source) -> source.lowercase() }
+        val holder = if (row.children.count { it.isVisible } + messengers.size <= getActionsInRow()) row else rowAbove
+        messengers.values.forEachIndexed { index, entries ->
+            val name = entries.first().second
+            ItemMessengerBinding.inflate(layoutInflater, holder, false).root.apply {
+                tag = MESSENGER_TAG
+                contentDescription = name
+                setImageDrawable(getPackageDrawable(getMessengerPackage(name)!!))
+                setOnClickListener { showSocialActions(entries.map { (contact, _) -> contact.id }) }
+                setOnLongClickListener { toast(name); true; }
+                holder.addView(this, index)
+            }
+        }
+        rowAbove.beVisibleIf(rowAbove.childCount > 0)
+    }
+
+    /** How many action buttons fit next to the star. */
+    private fun getActionsInRow(): Int {
+        val size = resources.getDimensionPixelSize(R.dimen.contact_actions_size)
+        val gap = resources.getDimensionPixelSize(org.fossify.commons.R.dimen.normal_margin)
+        val margin = resources.getDimensionPixelSize(org.fossify.commons.R.dimen.medium_margin)
+        return (resources.displayMetrics.widthPixels - size - 3 * margin + gap) / (size + gap)
+    }
+
     private fun setupContactSources() {
         binding.contactSourcesHolder.removeAllViews()
-        if (showFields and SHOW_CONTACT_SOURCE_FIELD != 0) {
-            var sources = HashMap<Contact, String>()
-            sources[contact!!] = getPublicContactSourceSync(contact!!.source, contactSources)
-
-            if (mergeDuplicate) {
-                duplicateContacts.forEach {
-                    sources[it] = getPublicContactSourceSync(it.source, contactSources)
-                }
-            }
-
-            if (sources.size > 1) {
-                sources = sources.toList().sortedBy { (key, value) -> value.lowercase(Locale.getDefault()) }.toMap() as LinkedHashMap<Contact, String>
-            }
-
+        val sources = getNamedSources().filter { (_, source) -> getMessengerPackage(source) == null }
+        if (sources.isNotEmpty() && showFields and SHOW_CONTACT_SOURCE_FIELD != 0) {
             for ((key, value) in sources) {
                 ItemViewContactSourceBinding.inflate(layoutInflater, binding.contactSourcesHolder, false).apply {
                     contactSource.text = if (value == "") getString(R.string.phone_storage) else value
@@ -631,46 +665,6 @@ class ViewContactActivity : ContactActivity() {
 
                     contactSource.setOnClickListener {
                         launchEditContact(key, true)
-                    }
-
-                    if (value.lowercase(Locale.getDefault()) == WHATSAPP) {
-                        contactSourceImage.setImageDrawable(getPackageDrawable(WHATSAPP_PACKAGE))
-                        contactSourceImage.beVisible()
-                        contactSourceImage.setOnClickListener {
-                            showSocialActions(key.id)
-                        }
-                    }
-
-                    if (value.lowercase(Locale.getDefault()) == SIGNAL) {
-                        contactSourceImage.setImageDrawable(getPackageDrawable(SIGNAL_PACKAGE))
-                        contactSourceImage.beVisible()
-                        contactSourceImage.setOnClickListener {
-                            showSocialActions(key.id)
-                        }
-                    }
-
-                    if (value.lowercase(Locale.getDefault()) == VIBER) {
-                        contactSourceImage.setImageDrawable(getPackageDrawable(VIBER_PACKAGE))
-                        contactSourceImage.beVisible()
-                        contactSourceImage.setOnClickListener {
-                            showSocialActions(key.id)
-                        }
-                    }
-
-                    if (value.lowercase(Locale.getDefault()) == TELEGRAM) {
-                        contactSourceImage.setImageDrawable(getPackageDrawable(TELEGRAM_PACKAGE))
-                        contactSourceImage.beVisible()
-                        contactSourceImage.setOnClickListener {
-                            showSocialActions(key.id)
-                        }
-                    }
-
-                    if (value.lowercase(Locale.getDefault()) == THREEMA) {
-                        contactSourceImage.setImageDrawable(getPackageDrawable(THREEMA_PACKAGE))
-                        contactSourceImage.beVisible()
-                        contactSourceImage.setOnClickListener {
-                            showSocialActions(key.id)
-                        }
                     }
                 }
             }
@@ -768,9 +762,9 @@ class ViewContactActivity : ContactActivity() {
         }
     }
 
-    private fun showSocialActions(contactId: Int) {
+    private fun showSocialActions(contactIds: List<Int>) {
         ensureBackgroundThread {
-            val actions = getSocialActions(contactId)
+            val actions = contactIds.flatMapTo(ArrayList()) { getSocialActions(it) }
             runOnUiThread {
                 if (!isDestroyed && !isFinishing) {
                     ChooseSocialDialog(this@ViewContactActivity, actions) { action ->
@@ -833,7 +827,7 @@ class ViewContactActivity : ContactActivity() {
     }
 
     private fun deleteContactWithMergeLogic() {
-        val addition = if (binding.contactSourcesHolder.childCount > 1 && mergeDuplicate) {
+        val addition = if (mergeDuplicate && duplicateContacts.isNotEmpty()) {
             "\n\n${getString(R.string.delete_from_all_sources)}"
         } else {
             ""
