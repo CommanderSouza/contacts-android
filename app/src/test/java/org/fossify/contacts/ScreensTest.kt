@@ -7,6 +7,8 @@ import android.app.Application
 import android.content.Context
 import android.os.Looper
 import android.provider.ContactsContract.CommonDataKinds.Phone
+import androidx.core.view.children
+import androidx.core.view.isVisible
 import androidx.test.core.app.ApplicationProvider
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -18,6 +20,7 @@ import org.fossify.commons.models.contacts.LocalContact
 import org.fossify.contacts.activities.MainActivity
 import org.fossify.contacts.activities.SettingsActivity
 import org.fossify.contacts.extensions.config
+import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -96,6 +99,45 @@ class ScreensTest(private val dark: Boolean, private val corner: Int) {
 
     @Test
     fun view() = shoot("view", contact(org.fossify.contacts.activities.ViewContactActivity::class.java))
+
+    /** The person of [SampleMessengers], known by this many messengers. */
+    private fun messengers(count: Int): Activity {
+        SampleMessengers.use(count)
+        val view = org.fossify.contacts.activities.ViewContactActivity::class.java
+        val intent = android.content.Intent(context, view).putExtra(org.fossify.commons.helpers.CONTACT_ID, SampleMessengers.PERSON)
+        return Robolectric.buildActivity(view, intent).setup().get().also { settle() }
+    }
+
+    private fun Activity.names(holder: Int) =
+        findViewById<android.view.ViewGroup>(holder).children.filter { it.isVisible }.map { it.contentDescription.toString() }.toList()
+
+    /** Two messengers fit beside the buttons for mail, calls and texts, and are not in the list of sources. */
+    @Test
+    fun messengers() {
+        val activity = messengers(2)
+        assertEquals(listOf("Signal", "WhatsApp"), activity.names(R.id.contact_call_actions_holder).take(2))
+        assertEquals(1, activity.findViewById<android.view.ViewGroup>(R.id.contact_sources_holder).childCount)
+        shoot("messengers", activity)
+    }
+
+    /** More take a row of their own. */
+    @Test
+    fun allMessengers() {
+        val activity = messengers(5)
+        assertEquals(listOf("Signal", "Telegram", "Threema", "Viber", "WhatsApp"), activity.names(R.id.contact_messengers_holder))
+        assertEquals(3, activity.names(R.id.contact_call_actions_holder).size)
+        shoot("messengers_all", activity)
+    }
+
+    /** A messenger's button asks for a message or a call. */
+    @OptIn(ExperimentalRoborazziApi::class)
+    @Test
+    fun messengerActions() {
+        val activity = messengers(2)
+        activity.findViewById<android.view.ViewGroup>(R.id.contact_call_actions_holder).children.first { it.contentDescription == "WhatsApp" }.performClick()
+        settle()
+        captureScreenRoboImage("src/test/screenshots/messenger_actions_$name.png")
+    }
 
     @Test
     fun edit() = shoot("edit", contact(org.fossify.contacts.activities.EditContactActivity::class.java))
