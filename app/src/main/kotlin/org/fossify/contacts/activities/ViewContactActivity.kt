@@ -629,7 +629,9 @@ class ViewContactActivity : ContactActivity() {
             holder.children.filter { it.tag == MESSENGER_TAG }.toList().forEach(holder::removeView)
         }
 
-        val messengers = getNamedSources().filter { (_, source) -> getMessengerPackage(source) != null }.groupBy { (_, source) -> source.lowercase() }
+        val messengers = getNamedSources()
+            .filter { (_, source) -> getMessengerPackage(source) != null }
+            .groupBy { (_, source) -> source.lowercase() }
         val holder = if (row.children.count { it.isVisible } + messengers.size <= getActionsInRow()) row else rowAbove
         messengers.values.forEachIndexed { index, entries ->
             val name = entries.first().second
@@ -650,7 +652,8 @@ class ViewContactActivity : ContactActivity() {
         val size = resources.getDimensionPixelSize(R.dimen.contact_actions_size)
         val gap = resources.getDimensionPixelSize(org.fossify.commons.R.dimen.normal_margin)
         val margin = resources.getDimensionPixelSize(org.fossify.commons.R.dimen.medium_margin)
-        return (resources.displayMetrics.widthPixels - size - 3 * margin + gap) / (size + gap)
+        val star = margin + size + margin
+        return (resources.displayMetrics.widthPixels - star - margin + gap) / (size + gap)
     }
 
     private fun setupContactSources() {
