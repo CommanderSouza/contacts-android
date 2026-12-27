@@ -14,6 +14,7 @@ import org.fossify.commons.models.contacts.Contact
 import org.fossify.commons.views.MyGridLayoutManager
 import org.fossify.commons.views.MyLinearLayoutManager
 import org.fossify.commons.views.MyRecyclerView
+import org.fossify.contacts.R
 import org.fossify.contacts.activities.MainActivity
 import org.fossify.contacts.activities.SimpleActivity
 import org.fossify.contacts.adapters.ContactsAdapter
@@ -122,12 +123,16 @@ class FavoritesFragment(context: Context, attributeSet: AttributeSet) : MyViewPa
 
         if (viewType == VIEW_TYPE_GRID) {
             innerBinding.letterFastscroller.beGone()
+            setLettersGutter(0)
             innerBinding.fragmentList.layoutManager = MyGridLayoutManager(context, spanCount)
         } else {
             innerBinding.letterFastscroller.beVisible()
+            setLettersGutter(resources.getDimensionPixelSize(R.dimen.letters_gutter))
             innerBinding.fragmentList.layoutManager = MyLinearLayoutManager(context)
         }
     }
+
+    private fun setLettersGutter(width: Int) = innerBinding.fragmentList.apply { setPaddingRelative(paddingStart, paddingTop, width, paddingBottom) }
 
     private fun initZoomListener(viewType: Int) {
         if (viewType == VIEW_TYPE_GRID) {

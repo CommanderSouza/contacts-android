@@ -10,6 +10,7 @@ import android.provider.ContactsContract.CommonDataKinds.Email
 import android.provider.ContactsContract.CommonDataKinds.Phone
 import androidx.viewpager.widget.ViewPager
 import org.fossify.commons.databinding.BottomTablayoutItemBinding
+import org.fossify.commons.escale.EscaleCards
 import org.fossify.commons.extensions.*
 import org.fossify.commons.helpers.*
 import org.fossify.commons.models.contacts.Contact
@@ -149,15 +150,8 @@ class InsertOrEditContactActivity : SimpleActivity(), RefreshContactsListener {
             refreshContacts(getTabsMask())
         }
 
-        binding.selectContactLabel.setTextColor(getProperPrimaryColor())
-        binding.newContactTmb.setImageDrawable(
-            resources.getColoredDrawableWithColor(
-                org.fossify.commons.R.drawable.ic_add_person_vector,
-                getProperTextColor()
-            )
-        )
-        binding.newContactName.setTextColor(getProperTextColor())
-        binding.newContactHolder.setOnClickListener {
+        EscaleCards.group(binding.newContactHolder)
+        binding.newContactRow.setOnClickListener {
             createNewContact()
         }
     }

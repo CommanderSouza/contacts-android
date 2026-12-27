@@ -29,6 +29,7 @@ class SelectContactsAdapter(
     recyclerView: MyRecyclerView, private val itemClick: ((Contact) -> Unit)? = null
 ) :
     RecyclerView.Adapter<SelectContactsAdapter.ViewHolder>() {
+    private val summaryScale = 0.875f
     private val itemViews = SparseArray<View>()
     private val selectedPositions = HashSet<Int>()
     private val config = activity.config
@@ -45,10 +46,6 @@ class SelectContactsAdapter(
             if (selectedContacts.asSequence().map { it.id }.contains(contact.id)) {
                 selectedPositions.add(index)
             }
-        }
-
-        if (recyclerView.itemDecorationCount > 0) {
-            recyclerView.removeItemDecorationAt(0)
         }
     }
 
@@ -118,8 +115,7 @@ class SelectContactsAdapter(
 
                     val numberText = phoneNumberToUse?.value ?: ""
                     text = if (textToHighlight.isEmpty()) numberText else numberText.highlightTextPart(textToHighlight, adjustedPrimaryColor, false, true)
-                    setTextColor(textColor)
-                    setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize)
+                    setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * summaryScale)
                 }
 
                 root.setOnClickListener {
@@ -133,13 +129,7 @@ class SelectContactsAdapter(
                 contactTmb.beVisibleIf(showContactThumbnails)
 
                 if (showContactThumbnails) {
-                    val avatarName = when {
-                        contact.isABusinessContact() -> contact.getFullCompany()
-                        config.startNameWithSurname -> contact.surname
-                        else -> contact.firstName
-                    }
-
-                    val placeholderImage = BitmapDrawable(root.resources, SimpleContactsHelper(root.context).getContactLetterIcon(avatarName))
+                    val placeholderImage = BitmapDrawable(root.resources, SimpleContactsHelper(root.context).getContactLetterIcon(fullName))
 
                     if (contact.photoUri.isEmpty() && contact.photo == null) {
                         contactTmb.setImageDrawable(placeholderImage)

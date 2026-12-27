@@ -155,11 +155,10 @@ class GroupsAdapter(
     private fun setupView(view: View, group: Group) {
         ItemGroupBinding.bind(view).apply {
             groupFrame.isSelected = selectedKeys.contains(group.id!!.toInt())
-            val titleWithCnt = "${group.title} (${group.contactsCount})"
             val groupTitle = if (textToHighlight.isEmpty()) {
-                titleWithCnt
+                group.title
             } else {
-                titleWithCnt.highlightTextPart(textToHighlight, properPrimaryColor)
+                group.title.highlightTextPart(textToHighlight, properPrimaryColor)
             }
 
             groupName.apply {
@@ -167,6 +166,9 @@ class GroupsAdapter(
                 setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize)
                 text = groupTitle
             }
+
+            groupCount.setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize)
+            groupCount.text = group.contactsCount.toString()
 
             groupTmb.beVisibleIf(showContactThumbnails)
             if (showContactThumbnails) {

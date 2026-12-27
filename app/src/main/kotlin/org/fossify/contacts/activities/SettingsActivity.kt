@@ -64,16 +64,6 @@ class SettingsActivity : SimpleActivity() {
         setupExportContacts()
         setupImportContacts()
         updateTextColors(binding.settingsHolder)
-
-        arrayOf(
-            binding.settingsGeneralSettingsLabel,
-            binding.settingsMainScreenLabel,
-            binding.settingsListViewLabel,
-            binding.settingsBackupsLabel,
-            binding.settingsMigratingLabel
-        ).forEach {
-            it.setTextColor(getProperPrimaryColor())
-        }
     }
 
     private fun setupManageShownContactFields() {

@@ -18,8 +18,8 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/activity_margin"
             android:hint="@string/folder"
-            android:paddingStart="@dimen/activity_margin"
-            android:paddingEnd="@dimen/activity_margin">
+            android:paddingStart="@dimen/big_margin"
+            android:paddingEnd="@dimen/big_margin">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/export_contacts_folder"

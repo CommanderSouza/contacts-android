@@ -84,7 +84,7 @@ class SelectContactsDialog(
     private fun setupFastscroller(allContacts: ArrayList<Contact>) {
         val adjustedPrimaryColor = activity.getProperPrimaryColor()
         binding.apply {
-            letterFastscroller.textColor = root.context.getProperTextColor().getColorStateList()
+            letterFastscroller.textColor = activity.getColor(org.fossify.commons.R.color.escale_on_surface_variant).getColorStateList()
             letterFastscroller.pressedTextColor = adjustedPrimaryColor
             letterFastscrollerThumb.fontSize = root.context.getTextSize()
             letterFastscrollerThumb.textColor = activity.getColor(org.fossify.commons.R.color.escale_on_primary)

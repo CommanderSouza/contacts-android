@@ -3,8 +3,11 @@
     android:id="@+id/item_textview"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginStart="@dimen/activity_margin"
     android:background="?attr/selectableItemBackground"
-    android:paddingStart="@dimen/medium_margin"
-    android:paddingTop="@dimen/activity_margin"
-    android:paddingBottom="@dimen/activity_margin" />
+    android:drawableStart="@drawable/ic_plus_vector"
+    android:drawablePadding="@dimen/normal_margin"
+    android:drawableTint="@color/escale_primary"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/normal_icon_size"
+    android:paddingStart="@dimen/small_margin"
+    android:textSize="@dimen/bigger_text_size" />

@@ -65,8 +65,8 @@
             android:id="@+id/backup_contacts_pick_sources_label"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:paddingStart="@dimen/activity_margin"
-            android:paddingEnd="@dimen/activity_margin"
+            android:paddingStart="@dimen/big_margin"
+            android:paddingEnd="@dimen/big_margin"
             android:text="@string/include_contact_sources"
             android:textSize="@dimen/smaller_text_size" />
 

@@ -45,8 +45,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:clipToPadding="false"
+                android:paddingTop="@dimen/small_margin"
                 android:layoutAnimation="@anim/layout_animation"
                 android:scrollbars="none"
+                app:escaleCards="true"
                 app:layoutManager="org.fossify.commons.views.MyLinearLayoutManager" />
 
         </com.qtalk.recyclerviewfastscroller.RecyclerViewFastScroller>

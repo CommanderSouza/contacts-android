@@ -131,11 +131,8 @@ class MainActivity : SimpleActivity(), RefreshContactsListener {
             }
         }
 
-        val dialpadIcon =
-            resources.getColoredDrawableWithColor(org.fossify.commons.R.drawable.ic_dialpad_vector, getColor(org.fossify.commons.R.color.escale_on_primary))
         binding.mainDialpadButton.apply {
-            setImageDrawable(dialpadIcon)
-            background.applyColorFilter(properPrimaryColor)
+            setColors(getProperTextColor(), properPrimaryColor, getProperBackgroundColor())
             beVisibleIf(config.showDialpadButton)
         }
 

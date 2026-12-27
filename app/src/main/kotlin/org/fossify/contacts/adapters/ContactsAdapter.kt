@@ -64,6 +64,7 @@ class ContactsAdapter(
 ) : MyRecyclerViewAdapter(activity, recyclerView, itemClick), RecyclerViewFastScroller.OnPopupTextUpdate, ItemTouchHelperContract {
 
     private val NEW_GROUP_ID = -1
+    private val summaryScale = 0.875f
 
     private var config = activity.config
     private var textToHighlight = highlightText
@@ -384,7 +385,6 @@ class ContactsAdapter(
 
     private fun setupView(view: View, contact: Contact, holder: ViewHolder) {
         view.apply {
-            setupViewBackground(activity)
             findViewById<ConstraintLayout>(org.fossify.commons.R.id.item_contact_frame)?.isSelected = selectedKeys.contains(contact.id)
             val fullName = contact.getNameToDisplay()
             findViewById<TextView>(org.fossify.commons.R.id.item_contact_name).text = if (textToHighlight.isEmpty()) fullName else {
@@ -416,8 +416,7 @@ class ContactsAdapter(
                 }
                 findViewById<TextView>(org.fossify.commons.R.id.item_contact_number).apply {
                     text = if (textToHighlight.isEmpty()) numberText else numberText.highlightTextPart(textToHighlight, properPrimaryColor, false, true)
-                    setTextColor(textColor)
-                    setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize)
+                    setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSize * summaryScale)
                 }
             }
 
