@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One detail of a contact: what it says, over what it is. The first of its kind has the symbol. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/EscaleRow">
+
+    <ImageView
+        android:id="@+id/detail_icon"
+        style="@style/EscaleRowIcon"
+        tools:src="@drawable/ic_phone_vector" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginVertical="@dimen/normal_margin"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <org.fossify.commons.views.MyTextView
+            android:id="@+id/detail_value"
+            style="@style/EscaleRowTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            tools:text="+55 35 99012-3405" />
+
+        <org.fossify.commons.views.MyTextView
+            android:id="@+id/detail_kind"
+            style="@style/EscaleRowSummary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            tools:text="Mobile" />
+
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/detail_default"
+        style="@style/EscaleRowIcon"
+        android:layout_marginStart="@dimen/activity_margin"
+        android:layout_marginEnd="0dp"
+        android:src="@drawable/ic_star_vector"
+        android:visibility="gone" />
+
+</LinearLayout>

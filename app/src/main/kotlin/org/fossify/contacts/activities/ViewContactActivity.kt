@@ -10,7 +10,7 @@ import android.os.Bundle
 import android.provider.ContactsContract
 import android.view.View
 import android.view.WindowManager
-import android.widget.RelativeLayout
+import android.widget.LinearLayout
 import androidx.core.view.children
 import androidx.core.view.isVisible
 import com.bumptech.glide.Glide
@@ -20,6 +20,7 @@ import com.bumptech.glide.request.RequestOptions
 import org.fossify.commons.dialogs.CallConfirmationDialog
 import org.fossify.commons.dialogs.ConfirmationDialog
 import org.fossify.commons.dialogs.SelectAlarmSoundDialog
+import org.fossify.commons.escale.EscaleCards
 import org.fossify.commons.extensions.*
 import org.fossify.commons.helpers.*
 import org.fossify.commons.models.PhoneNumber
@@ -29,9 +30,9 @@ import org.fossify.contacts.databinding.*
 import org.fossify.contacts.dialogs.ChooseSocialDialog
 import org.fossify.contacts.dialogs.ManageVisibleFieldsDialog
 import org.fossify.contacts.extensions.*
-import org.fossify.contacts.helpers.EscaleDetails
 import org.fossify.contacts.helpers.*
 import java.util.Locale
+import kotlin.math.max
 
 class ViewContactActivity : ContactActivity() {
     private var isViewIntent = false
@@ -41,15 +42,14 @@ class ViewContactActivity : ContactActivity() {
     private var showFields = 0
     private var fullContact: Contact? = null    // contact with all fields filled from duplicates
     private var duplicateInitialized = false
+    private var ringtoneRow: ItemDetailBinding? = null
     private val mergeDuplicate: Boolean get() = config.mergeDuplicateContacts
     private val binding by viewBinding(ActivityViewContactBinding::inflate)
-    override val appBar get() = binding.contactAppbar
-    override val toolbar get() = binding.contactToolbar
-    override val photoShadow get() = binding.contactPhotoTopShadow
 
     companion object {
         private const val COMPARABLE_PHONE_NUMBER_LENGTH = 9
         private const val MESSENGER_TAG = "messenger"
+        private const val MIN_ACTIONS_IN_ROW = 4
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -60,11 +60,12 @@ class ViewContactActivity : ContactActivity() {
 
         showFields = config.showContactFields
         setupMenu()
-        followPhoto(binding.contactScrollview, binding.contactPhoto)
+        setupMaterialScrollListener(binding.contactScrollview, binding.contactAppbar)
     }
 
     override fun onResume() {
         super.onResume()
+        setupTopAppBar(binding.contactAppbar, NavigationIcon.Arrow)
         isViewIntent = intent.action == ContactsContract.QuickContact.ACTION_QUICK_CONTACT || intent.action == Intent.ACTION_VIEW
         if (isViewIntent) {
             handlePermission(PERMISSION_READ_CONTACTS) {
@@ -128,10 +129,6 @@ class ViewContactActivity : ContactActivity() {
                 }
                 true
             }
-        }
-
-        binding.contactToolbar.setNavigationOnClickListener {
-            finish()
         }
     }
 
@@ -225,15 +222,6 @@ class ViewContactActivity : ContactActivity() {
             }
         }
 
-        val textColor = getProperTextColor()
-        arrayOf(
-            binding.contactNameImage, binding.contactNumbersImage, binding.contactEmailsImage, binding.contactAddressesImage, binding.contactImsImage,
-            binding.contactEventsImage, binding.contactSourceImage, binding.contactNotesImage, binding.contactRingtoneImage, binding.contactOrganizationImage,
-            binding.contactWebsitesImage, binding.contactGroupsImage
-        ).forEach {
-            it.applyColorFilter(textColor)
-        }
-
         binding.contactSendSms.setOnClickListener { trySendSMS() }
         binding.contactStartCall.setOnClickListener { tryInitiateCall(contact!!) { startCallIntent(it) } }
         binding.contactSendEmail.setOnClickListener { trySendEmail() }
@@ -242,7 +230,6 @@ class ViewContactActivity : ContactActivity() {
         binding.contactStartCall.setOnLongClickListener { toast(org.fossify.commons.R.string.call_contact); true; }
         binding.contactSendEmail.setOnLongClickListener { toast(org.fossify.commons.R.string.send_email); true; }
 
-        updateTextColors(binding.contactScrollview)
         binding.contactToolbar.menu.findItem(R.id.open_with).isVisible = contact?.isPrivate() == false
     }
 
@@ -281,8 +268,6 @@ class ViewContactActivity : ContactActivity() {
         setupNotes()
         setupRingtone()
         setupOrganization()
-        updateTextColors(binding.contactScrollview)
-        EscaleDetails.style(binding.contactHolder)
     }
 
     private fun launchEditContact(contact: Contact, editExactContact: Boolean) {
@@ -304,7 +289,6 @@ class ViewContactActivity : ContactActivity() {
 
     private fun setupFavorite() {
         binding.contactToggleFavorite.apply {
-            beVisible()
             tag = contact!!.starred
             setImageDrawable(getStarDrawable(tag == 1))
 
@@ -338,8 +322,29 @@ class ViewContactActivity : ContactActivity() {
 
         binding.contactName.text = displayName
         binding.contactName.copyOnLongClick(displayName)
-        binding.contactName.beVisibleIf(displayName.isNotEmpty() && !contact!!.isABusinessContact() && showNameFields)
-        binding.contactNameImage.beInvisibleIf(binding.contactName.isGone())
+        binding.contactName.beVisibleIf(displayName.isNotEmpty() && (contact!!.isABusinessContact() || showNameFields))
+    }
+
+    /** Adds a row that says [value] and under it what that is; the group's first one shows its [icon]. */
+    private fun LinearLayout.addDetail(icon: Int, value: String, kind: String, onClick: (() -> Unit)? = null): ItemDetailBinding {
+        val isFirst = childCount == 0
+        return ItemDetailBinding.inflate(layoutInflater, this, false).apply {
+            addView(root)
+            if (isFirst) detailIcon.setImageResource(icon) else detailIcon.beInvisible()
+            detailValue.text = value
+            detailKind.text = kind
+            detailKind.beVisibleIf(kind.isNotEmpty())
+            root.copyOnLongClick(value)
+            if (onClick != null) root.setOnClickListener { onClick() }
+        }
+    }
+
+    /** Fills the group with one row for each of [items], or hides it when there are none. */
+    private fun <T> LinearLayout.showDetails(field: Int, items: Iterable<T>, add: LinearLayout.(T) -> Unit) {
+        removeAllViews()
+        if (showFields and field != 0) items.forEach { add(it) }
+        beVisibleIf(childCount > 0)
+        EscaleCards.group(this)
     }
 
     private fun setupPhoneNumbers() {
@@ -382,39 +387,20 @@ class ViewContactActivity : ContactActivity() {
 
         phoneNumbers = phoneNumbers.sortedBy { it.type }.toMutableSet() as LinkedHashSet<PhoneNumber>
         fullContact!!.phoneNumbers = phoneNumbers.toMutableList() as ArrayList<PhoneNumber>
-        binding.contactNumbersHolder.removeAllViews()
-
-        if (phoneNumbers.isNotEmpty() && showFields and SHOW_PHONE_NUMBERS_FIELD != 0) {
-            phoneNumbers.forEach { phoneNumber ->
-                ItemViewPhoneNumberBinding.inflate(layoutInflater, binding.contactNumbersHolder, false).apply {
-                    binding.contactNumbersHolder.addView(root)
-                    if (config.formatPhoneNumbers) {
-                        contactNumber.text = phoneNumber.value.formatPhoneNumber()
-                    } else {
-                        contactNumber.text = phoneNumber.value
+        binding.contactNumbersHolder.showDetails(SHOW_PHONE_NUMBERS_FIELD, phoneNumbers) { phoneNumber ->
+            val number = if (config.formatPhoneNumbers) phoneNumber.value.formatPhoneNumber() else phoneNumber.value
+            val type = getPhoneNumberTypeText(phoneNumber.type, phoneNumber.label)
+            val row = addDetail(org.fossify.commons.R.drawable.ic_phone_vector, number, type) {
+                if (config.showCallConfirmation) {
+                    CallConfirmationDialog(this@ViewContactActivity, phoneNumber.value) {
+                        startCallIntent(phoneNumber.value)
                     }
-                    contactNumberType.text = getPhoneNumberTypeText(phoneNumber.type, phoneNumber.label)
-                    root.copyOnLongClick(phoneNumber.value)
-
-                    root.setOnClickListener {
-                        if (config.showCallConfirmation) {
-                            CallConfirmationDialog(this@ViewContactActivity, phoneNumber.value) {
-                                startCallIntent(phoneNumber.value)
-                            }
-                        } else {
-                            startCallIntent(phoneNumber.value)
-                        }
-                    }
-
-                    defaultToggleIcon.isVisible = phoneNumber.isPrimary
-                    defaultToggleIcon.applyColorFilter(getProperTextColor())
+                } else {
+                    startCallIntent(phoneNumber.value)
                 }
             }
-            binding.contactNumbersImage.beVisible()
-            binding.contactNumbersHolder.beVisible()
-        } else {
-            binding.contactNumbersImage.beGone()
-            binding.contactNumbersHolder.beGone()
+            row.root.copyOnLongClick(phoneNumber.value)
+            row.detailDefault.beVisibleIf(phoneNumber.isPrimary)
         }
 
         // make sure the Call and SMS buttons are visible if any phone number is shown
@@ -426,27 +412,10 @@ class ViewContactActivity : ContactActivity() {
 
     // a contact cannot have different emails per contact source. Such contacts are handled as separate ones, not duplicates of each other
     private fun setupEmails() {
-        binding.contactEmailsHolder.removeAllViews()
-        val emails = contact!!.emails
-        if (emails.isNotEmpty() && showFields and SHOW_EMAILS_FIELD != 0) {
-            emails.forEach {
-                ItemViewEmailBinding.inflate(layoutInflater, binding.contactEmailsHolder, false).apply {
-                    val email = it
-                    binding.contactEmailsHolder.addView(root)
-                    contactEmail.text = email.value
-                    contactEmailType.text = getEmailTypeText(email.type, email.label)
-                    root.copyOnLongClick(email.value)
-
-                    root.setOnClickListener {
-                        sendEmailIntent(email.value)
-                    }
-                }
+        binding.contactEmailsHolder.showDetails(SHOW_EMAILS_FIELD, contact!!.emails) { email ->
+            addDetail(org.fossify.commons.R.drawable.ic_mail_vector, email.value, getEmailTypeText(email.type, email.label)) {
+                sendEmailIntent(email.value)
             }
-            binding.contactEmailsImage.beVisible()
-            binding.contactEmailsHolder.beVisible()
-        } else {
-            binding.contactEmailsImage.beGone()
-            binding.contactEmailsHolder.beGone()
         }
     }
 
@@ -461,27 +430,10 @@ class ViewContactActivity : ContactActivity() {
 
         addresses = addresses.sortedBy { it.type }.toMutableSet() as LinkedHashSet<Address>
         fullContact!!.addresses = addresses.toMutableList() as ArrayList<Address>
-        binding.contactAddressesHolder.removeAllViews()
-
-        if (addresses.isNotEmpty() && showFields and SHOW_ADDRESSES_FIELD != 0) {
-            addresses.forEach {
-                ItemViewAddressBinding.inflate(layoutInflater, binding.contactAddressesHolder, false).apply {
-                    val address = it
-                    binding.contactAddressesHolder.addView(root)
-                    contactAddress.text = address.value
-                    contactAddressType.text = getAddressTypeText(address.type, address.label)
-                    root.copyOnLongClick(address.value)
-
-                    root.setOnClickListener {
-                        sendAddressIntent(address.value)
-                    }
-                }
+        binding.contactAddressesHolder.showDetails(SHOW_ADDRESSES_FIELD, addresses) { address ->
+            addDetail(org.fossify.commons.R.drawable.ic_place_vector, address.value, getAddressTypeText(address.type, address.label)) {
+                sendAddressIntent(address.value)
             }
-            binding.contactAddressesImage.beVisible()
-            binding.contactAddressesHolder.beVisible()
-        } else {
-            binding.contactAddressesImage.beGone()
-            binding.contactAddressesHolder.beGone()
         }
     }
 
@@ -496,23 +448,8 @@ class ViewContactActivity : ContactActivity() {
 
         IMs = IMs.sortedBy { it.type }.toMutableSet() as LinkedHashSet<IM>
         fullContact!!.IMs = IMs.toMutableList() as ArrayList<IM>
-        binding.contactImsHolder.removeAllViews()
-
-        if (IMs.isNotEmpty() && showFields and SHOW_IMS_FIELD != 0) {
-            IMs.forEach {
-                ItemViewImBinding.inflate(layoutInflater, binding.contactImsHolder, false).apply {
-                    val IM = it
-                    binding.contactImsHolder.addView(root)
-                    contactIm.text = IM.value
-                    contactImType.text = getIMTypeText(IM.type, IM.label)
-                    root.copyOnLongClick(IM.value)
-                }
-            }
-            binding.contactImsImage.beVisible()
-            binding.contactImsHolder.beVisible()
-        } else {
-            binding.contactImsImage.beGone()
-            binding.contactImsHolder.beGone()
+        binding.contactImsHolder.showDetails(SHOW_IMS_FIELD, IMs) { IM ->
+            addDetail(org.fossify.commons.R.drawable.ic_sms_vector, IM.value, getIMTypeText(IM.type, IM.label))
         }
     }
 
@@ -527,22 +464,9 @@ class ViewContactActivity : ContactActivity() {
 
         events = events.sortedBy { it.type }.toMutableSet() as LinkedHashSet<Event>
         fullContact!!.events = events.toMutableList() as ArrayList<Event>
-        binding.contactEventsHolder.removeAllViews()
-
-        if (events.isNotEmpty() && showFields and SHOW_EVENTS_FIELD != 0) {
-            events.forEach {
-                ItemViewEventBinding.inflate(layoutInflater, binding.contactEventsHolder, false).apply {
-                    binding.contactEventsHolder.addView(root)
-                    it.value.getDateTimeFromDateString(true, contactEvent)
-                    contactEventType.setText(getEventTextId(it.type))
-                    root.copyOnLongClick(it.value)
-                }
-            }
-            binding.contactEventsImage.beVisible()
-            binding.contactEventsHolder.beVisible()
-        } else {
-            binding.contactEventsImage.beGone()
-            binding.contactEventsHolder.beGone()
+        binding.contactEventsHolder.showDetails(SHOW_EVENTS_FIELD, events) { event ->
+            val row = addDetail(R.drawable.ic_cake_vector, event.value, getString(getEventTextId(event.type)))
+            event.value.getDateTimeFromDateString(true, row.detailValue)
         }
     }
 
@@ -557,26 +481,10 @@ class ViewContactActivity : ContactActivity() {
 
         websites = websites.sorted().toMutableSet() as LinkedHashSet<String>
         fullContact!!.websites = websites.toMutableList() as ArrayList<String>
-        binding.contactWebsitesHolder.removeAllViews()
-
-        if (websites.isNotEmpty() && showFields and SHOW_WEBSITES_FIELD != 0) {
-            websites.forEach {
-                val url = it
-                ItemWebsiteBinding.inflate(layoutInflater, binding.contactWebsitesHolder, false).apply {
-                    binding.contactWebsitesHolder.addView(root)
-                    contactWebsite.text = url
-                    root.copyOnLongClick(url)
-
-                    root.setOnClickListener {
-                        openWebsiteIntent(url)
-                    }
-                }
+        binding.contactWebsitesHolder.showDetails(SHOW_WEBSITES_FIELD, websites) { url ->
+            addDetail(org.fossify.commons.R.drawable.ic_link_vector, url, getString(org.fossify.commons.R.string.website)) {
+                openWebsiteIntent(url)
             }
-            binding.contactWebsitesImage.beVisible()
-            binding.contactWebsitesHolder.beVisible()
-        } else {
-            binding.contactWebsitesImage.beGone()
-            binding.contactWebsitesHolder.beGone()
         }
     }
 
@@ -591,22 +499,8 @@ class ViewContactActivity : ContactActivity() {
 
         groups = groups.sortedBy { it.title }.toMutableSet() as LinkedHashSet<Group>
         fullContact!!.groups = groups.toMutableList() as ArrayList<Group>
-        binding.contactGroupsHolder.removeAllViews()
-
-        if (groups.isNotEmpty() && showFields and SHOW_GROUPS_FIELD != 0) {
-            groups.forEach {
-                ItemViewGroupBinding.inflate(layoutInflater, binding.contactGroupsHolder, false).apply {
-                    val group = it
-                    binding.contactGroupsHolder.addView(root)
-                    contactGroup.text = group.title
-                    root.copyOnLongClick(group.title)
-                }
-            }
-            binding.contactGroupsImage.beVisible()
-            binding.contactGroupsHolder.beVisible()
-        } else {
-            binding.contactGroupsImage.beGone()
-            binding.contactGroupsHolder.beGone()
+        binding.contactGroupsHolder.showDetails(SHOW_GROUPS_FIELD, groups) { group ->
+            addDetail(org.fossify.commons.R.drawable.ic_people_vector, group.title, "")
         }
     }
 
@@ -620,20 +514,20 @@ class ViewContactActivity : ContactActivity() {
 
     /**
      * The messengers which know this contact, as buttons beside those for calling and texting, or in
-     * a row above them when they don't all fit.
+     * a row under them when they don't all fit.
      */
     private fun setupMessengers() {
         val row = binding.contactCallActionsHolder
-        val rowAbove = binding.contactMessengersHolder
-        arrayOf(row, rowAbove).forEach { holder ->
+        val rowBelow = binding.contactMessengersHolder
+        arrayOf(row, rowBelow).forEach { holder ->
             holder.children.filter { it.tag == MESSENGER_TAG }.toList().forEach(holder::removeView)
         }
 
         val messengers = getNamedSources()
             .filter { (_, source) -> getMessengerPackage(source) != null }
             .groupBy { (_, source) -> source.lowercase() }
-        val holder = if (row.children.count { it.isVisible } + messengers.size <= getActionsInRow()) row else rowAbove
-        messengers.values.forEachIndexed { index, entries ->
+        val holder = if (row.children.count { it.isVisible } + messengers.size <= getActionsInRow()) row else rowBelow
+        messengers.values.forEach { entries ->
             val name = entries.first().second
             ItemMessengerBinding.inflate(layoutInflater, holder, false).root.apply {
                 tag = MESSENGER_TAG
@@ -641,127 +535,89 @@ class ViewContactActivity : ContactActivity() {
                 setImageDrawable(getPackageDrawable(getMessengerPackage(name)!!))
                 setOnClickListener { showSocialActions(entries.map { (contact, _) -> contact.id }) }
                 setOnLongClickListener { toast(name); true; }
-                holder.addView(this, index)
+                // The star stays the last one.
+                holder.addView(this, if (holder === row) row.indexOfChild(binding.contactToggleFavorite) else -1)
             }
         }
-        rowAbove.beVisibleIf(rowAbove.childCount > 0)
+        rowBelow.beVisibleIf(rowBelow.childCount > 0)
+        // Few buttons keep to the middle instead of stretching over the whole width.
+        arrayOf(row, rowBelow).forEach { it.weightSum = max(MIN_ACTIONS_IN_ROW, it.children.count { it.isVisible }).toFloat() }
     }
 
-    /** How many action buttons fit next to the star. */
+    /** How many action buttons of at least 48 dp fit next to each other. */
     private fun getActionsInRow(): Int {
         val size = resources.getDimensionPixelSize(R.dimen.contact_actions_size)
-        val gap = resources.getDimensionPixelSize(org.fossify.commons.R.dimen.normal_margin)
-        val margin = resources.getDimensionPixelSize(org.fossify.commons.R.dimen.medium_margin)
-        val star = margin + size + margin
-        return (resources.displayMetrics.widthPixels - star - margin + gap) / (size + gap)
+        val gap = resources.getDimensionPixelSize(org.fossify.commons.R.dimen.medium_margin)
+        val margin = resources.getDimensionPixelSize(org.fossify.commons.R.dimen.normal_margin)
+        return (resources.displayMetrics.widthPixels - 2 * margin + gap) / (size + gap)
     }
 
     private fun setupContactSources() {
-        binding.contactSourcesHolder.removeAllViews()
         val sources = getNamedSources().filter { (_, source) -> getMessengerPackage(source) == null }
-        if (sources.isNotEmpty() && showFields and SHOW_CONTACT_SOURCE_FIELD != 0) {
-            for ((key, value) in sources) {
-                ItemViewContactSourceBinding.inflate(layoutInflater, binding.contactSourcesHolder, false).apply {
-                    contactSource.text = if (value == "") getString(R.string.phone_storage) else value
-                    contactSource.copyOnLongClick(value)
-                    binding.contactSourcesHolder.addView(root)
-
-                    contactSource.setOnClickListener {
-                        launchEditContact(key, true)
-                    }
-                }
+        binding.contactSourcesHolder.showDetails(SHOW_CONTACT_SOURCE_FIELD, sources) { (contact, source) ->
+            val name = source.ifEmpty { getString(R.string.phone_storage) }
+            val row = addDetail(R.drawable.ic_account_box_vector, name, getString(R.string.contact_source)) {
+                launchEditContact(contact, true)
             }
-
-            binding.contactSourceImage.beVisible()
-            binding.contactSourcesHolder.beVisible()
-        } else {
-            binding.contactSourceImage.beGone()
-            binding.contactSourcesHolder.beGone()
+            row.root.copyOnLongClick(source)
         }
     }
 
     private fun setupNotes() {
-        val notes = contact!!.notes
-        if (notes.isNotEmpty() && showFields and SHOW_NOTES_FIELD != 0) {
-            binding.contactNotes.text = notes
-            binding.contactNotesImage.beVisible()
-            binding.contactNotes.beVisible()
-            binding.contactNotes.copyOnLongClick(notes)
-        } else {
-            binding.contactNotesImage.beGone()
-            binding.contactNotes.beGone()
+        binding.contactNotesHolder.showDetails(SHOW_NOTES_FIELD, listOf(contact!!.notes).filter { it.isNotEmpty() }) { notes ->
+            addDetail(org.fossify.commons.R.drawable.ic_label_vector, notes, getString(org.fossify.commons.R.string.notes))
         }
     }
 
     private fun setupRingtone() {
-        if (showFields and SHOW_RINGTONE_FIELD != 0) {
-            binding.contactRingtoneImage.beVisible()
-            binding.contactRingtone.beVisible()
+        val ringtone = contact!!.ringtone?.takeIf { it != getDefaultRingtoneUri().toString() }
+        ringtoneRow = null
+        binding.contactRingtoneHolder.showDetails(SHOW_RINGTONE_FIELD, listOfNotNull(ringtone)) {
+            val noSound = getString(org.fossify.commons.R.string.no_sound)
+            ringtoneRow = addDetail(org.fossify.commons.R.drawable.ic_bell_vector, noSound, getString(R.string.ringtone), ::pickRingtone)
+        }
 
-            val ringtone = contact!!.ringtone
-            if (ringtone?.isEmpty() == true) {
-                binding.contactRingtone.text = getString(org.fossify.commons.R.string.no_sound)
-            } else if (ringtone?.isNotEmpty() == true && ringtone != getDefaultRingtoneUri().toString()) {
-                if (ringtone == SILENT) {
-                    binding.contactRingtone.text = getString(org.fossify.commons.R.string.no_sound)
-                } else {
-                    systemRingtoneSelected(Uri.parse(ringtone))
-                }
-            } else {
-                binding.contactRingtoneImage.beGone()
-                binding.contactRingtone.beGone()
-                return
-            }
+        if (ringtoneRow != null && ringtone!!.isNotEmpty() && ringtone != SILENT) {
+            systemRingtoneSelected(Uri.parse(ringtone))
+        }
+    }
 
-            binding.contactRingtone.copyOnLongClick(binding.contactRingtone.text.toString())
+    private fun showRingtone(title: String?) {
+        ringtoneRow?.apply {
+            detailValue.text = title
+            root.copyOnLongClick(title.orEmpty())
+        }
+    }
 
-            binding.contactRingtone.setOnClickListener {
-                val ringtonePickerIntent = getRingtonePickerIntent()
-                try {
-                    startActivityForResult(ringtonePickerIntent, INTENT_SELECT_RINGTONE)
-                } catch (e: Exception) {
-                    val currentRingtone = contact!!.ringtone ?: getDefaultAlarmSound(RingtoneManager.TYPE_RINGTONE).uri
-                    SelectAlarmSoundDialog(this@ViewContactActivity,
-                        currentRingtone,
-                        AudioManager.STREAM_RING,
-                        PICK_RINGTONE_INTENT_ID,
-                        RingtoneManager.TYPE_RINGTONE,
-                        true,
-                        onAlarmPicked = {
-                            binding.contactRingtone.text = it?.title
-                            ringtoneUpdated(it?.uri)
-                        },
-                        onAlarmSoundDeleted = {}
-                    )
-                }
-            }
-        } else {
-            binding.contactRingtoneImage.beGone()
-            binding.contactRingtone.beGone()
+    private fun pickRingtone() {
+        try {
+            startActivityForResult(getRingtonePickerIntent(), INTENT_SELECT_RINGTONE)
+        } catch (e: Exception) {
+            val currentRingtone = contact!!.ringtone ?: getDefaultAlarmSound(RingtoneManager.TYPE_RINGTONE).uri
+            SelectAlarmSoundDialog(
+                this@ViewContactActivity,
+                currentRingtone,
+                AudioManager.STREAM_RING,
+                PICK_RINGTONE_INTENT_ID,
+                RingtoneManager.TYPE_RINGTONE,
+                true,
+                onAlarmPicked = {
+                    showRingtone(it?.title)
+                    ringtoneUpdated(it?.uri)
+                },
+                onAlarmSoundDeleted = {}
+            )
         }
     }
 
     private fun setupOrganization() {
         val organization = contact!!.organization
-        if (organization.isNotEmpty() && showFields and SHOW_ORGANIZATION_FIELD != 0) {
-            binding.contactOrganizationCompany.text = organization.company
-            binding.contactOrganizationJobPosition.text = organization.jobPosition
-            binding.contactOrganizationImage.beGoneIf(organization.isEmpty())
-            binding.contactOrganizationCompany.beGoneIf(organization.company.isEmpty())
-            binding.contactOrganizationJobPosition.beGoneIf(organization.jobPosition.isEmpty())
-            binding.contactOrganizationCompany.copyOnLongClick(binding.contactOrganizationCompany.value)
-            binding.contactOrganizationJobPosition.copyOnLongClick(binding.contactOrganizationJobPosition.value)
-
-            if (organization.company.isEmpty() && organization.jobPosition.isNotEmpty()) {
-                (binding.contactOrganizationImage.layoutParams as RelativeLayout.LayoutParams).addRule(
-                    RelativeLayout.ALIGN_TOP,
-                    binding.contactOrganizationJobPosition.id
-                )
-            }
-        } else {
-            binding.contactOrganizationImage.beGone()
-            binding.contactOrganizationCompany.beGone()
-            binding.contactOrganizationJobPosition.beGone()
+        val lines = listOf(
+            organization.company to getString(R.string.company),
+            organization.jobPosition to getString(R.string.job_position)
+        )
+        binding.contactOrganizationHolder.showDetails(SHOW_ORGANIZATION_FIELD, lines.filter { (value, _) -> value.isNotEmpty() }) { (value, kind) ->
+            addDetail(org.fossify.commons.R.drawable.ic_business_vector, value, kind)
         }
     }
 
@@ -798,13 +654,13 @@ class ViewContactActivity : ContactActivity() {
     }
 
     override fun customRingtoneSelected(ringtonePath: String) {
-        binding.contactRingtone.text = ringtonePath.getFilenameFromPath()
+        showRingtone(ringtonePath.getFilenameFromPath())
         ringtoneUpdated(ringtonePath)
     }
 
     override fun systemRingtoneSelected(uri: Uri?) {
         val contactRingtone = RingtoneManager.getRingtone(this, uri)
-        binding.contactRingtone.text = contactRingtone.getTitle(this)
+        showRingtone(contactRingtone.getTitle(this))
         ringtoneUpdated(uri?.toString() ?: "")
     }
 

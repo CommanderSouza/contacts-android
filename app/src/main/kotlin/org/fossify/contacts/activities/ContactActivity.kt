@@ -3,11 +3,6 @@ package org.fossify.contacts.activities
 import android.app.Activity
 import android.content.Intent
 import android.graphics.Bitmap
-import android.graphics.Canvas
-import android.graphics.Color
-import android.graphics.Paint
-import android.graphics.drawable.BitmapDrawable
-import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
 import android.media.RingtoneManager
 import android.net.Uri
@@ -16,12 +11,8 @@ import android.provider.ContactsContract.CommonDataKinds.Email
 import android.provider.ContactsContract.CommonDataKinds.Event
 import android.provider.ContactsContract.CommonDataKinds.Im
 import android.provider.ContactsContract.CommonDataKinds.StructuredPostal
-import android.view.View
 import android.widget.ImageView
-import android.widget.ScrollView
-import android.widget.TextView
-import androidx.core.graphics.ColorUtils
-import androidx.core.view.children
+import androidx.core.graphics.drawable.toDrawable
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.DataSource
 import com.bumptech.glide.load.engine.DiskCacheStrategy
@@ -30,22 +21,13 @@ import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions
 import com.bumptech.glide.request.RequestListener
 import com.bumptech.glide.request.RequestOptions
 import com.bumptech.glide.request.target.Target
-import com.google.android.material.appbar.MaterialToolbar
 import org.fossify.commons.dialogs.ConfirmationDialog
 import org.fossify.commons.dialogs.RadioGroupDialog
-import org.fossify.commons.escale.avatarColors
-import org.fossify.commons.extensions.beVisibleIf
-import org.fossify.commons.extensions.getContrastColor
-import org.fossify.commons.extensions.getNameLetter
-import org.fossify.commons.extensions.getProperBackgroundColor
-import org.fossify.commons.extensions.getProperTextColor
-import org.fossify.commons.extensions.insetsController
 import org.fossify.commons.extensions.launchSendSMSIntent
-import org.fossify.commons.extensions.realScreenSize
 import org.fossify.commons.extensions.sendEmailIntent
-import org.fossify.commons.extensions.setNavigationBarAppearance
 import org.fossify.commons.extensions.showErrorToast
 import org.fossify.commons.helpers.ContactsHelper
+import org.fossify.commons.helpers.SimpleContactsHelper
 import org.fossify.commons.models.RadioItem
 import org.fossify.commons.models.contacts.Contact
 import org.fossify.contacts.R
@@ -60,18 +42,6 @@ abstract class ContactActivity : SimpleActivity() {
     protected var contact: Contact? = null
     protected var originalRingtone: String? = null
     protected var currentContactPhotoPath = ""
-
-    protected abstract val appBar: View
-    protected abstract val toolbar: MaterialToolbar
-    protected abstract val photoShadow: View
-    private var hasPhoto = false
-    private var photoGone = false
-
-    override fun onResume() {
-        super.onResume()
-        window.setNavigationBarAppearance(getProperBackgroundColor())
-        updateToolbar()
-    }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, resultData: Intent?) {
         super.onActivityResult(requestCode, resultCode, resultData)
@@ -94,39 +64,16 @@ abstract class ContactActivity : SimpleActivity() {
 
     abstract fun systemRingtoneSelected(uri: Uri?)
 
+    /** The letter in the place of a photo. */
+    private fun getPhotoPlaceholder() =
+        SimpleContactsHelper(this).getContactLetterIcon(contact?.getNameToDisplay() ?: "A", photoSize).toDrawable(resources)
+
+    private val photoSize get() = resources.getDimensionPixelSize(R.dimen.contact_photo_size)
+
     fun showPhotoPlaceholder(photoView: ImageView) {
-        val placeholder = BitmapDrawable(resources, getBigLetterPlaceholder(contact?.getNameToDisplay() ?: "A"))
-        photoView.setImageDrawable(placeholder)
+        photoView.setImageDrawable(getPhotoPlaceholder())
         currentContactPhotoPath = ""
         contact?.photo = null
-        hasPhoto = false
-        updateToolbar()
-    }
-
-    /** The toolbar lies on the photo, on the letter instead of it, or on the page once that is scrolled away. */
-    protected fun followPhoto(page: ScrollView, photo: View) {
-        page.setOnScrollChangeListener { _, _, y, _, _ ->
-            val gone = y > photo.height - appBar.height
-            if (gone != photoGone) {
-                photoGone = gone
-                updateToolbar()
-            }
-        }
-    }
-
-    private fun updateToolbar() {
-        val name = contact?.getNameToDisplay().orEmpty()
-        val color = when {
-            photoGone -> getProperTextColor()
-            hasPhoto -> Color.WHITE
-            else -> avatarColors(name).content
-        }
-        appBar.setBackgroundColor(if (photoGone) getProperBackgroundColor() else Color.TRANSPARENT)
-        photoShadow.beVisibleIf(hasPhoto && !photoGone)
-        window.insetsController().isAppearanceLightStatusBars = ColorUtils.calculateLuminance(color) < 0.5
-        toolbar.setNavigationIconTint(color)
-        toolbar.overflowIcon?.mutate()?.setTint(color)
-        toolbar.menu.children.forEach { it.icon?.mutate()?.setTint(color) }
     }
 
     fun updateContactPhoto(path: String, photoView: ImageView, bitmap: Bitmap? = null) {
@@ -138,16 +85,13 @@ abstract class ContactActivity : SimpleActivity() {
 
         val options = RequestOptions()
             .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
-            .centerCrop()
-
-        val wantedWidth = realScreenSize.x
-        val wantedHeight = resources.getDimension(R.dimen.top_contact_image_height).toInt()
+            .circleCrop()
 
         Glide.with(this)
             .load(bitmap ?: path)
             .transition(DrawableTransitionOptions.withCrossFade())
             .apply(options)
-            .override(wantedWidth, wantedHeight)
+            .override(photoSize)
             .listener(object : RequestListener<Drawable> {
                 override fun onResourceReady(
                     resource: Drawable,
@@ -155,12 +99,7 @@ abstract class ContactActivity : SimpleActivity() {
                     target: Target<Drawable>,
                     dataSource: DataSource,
                     isFirstResource: Boolean
-                ): Boolean {
-                    photoView.background = ColorDrawable(0)
-                    hasPhoto = true
-                    updateToolbar()
-                    return false
-                }
+                ) = false
 
                 override fun onLoadFailed(e: GlideException?, model: Any?, target: Target<Drawable>, isFirstResource: Boolean): Boolean {
                     showPhotoPlaceholder(photoView)
@@ -272,39 +211,6 @@ abstract class ContactActivity : SimpleActivity() {
         Event.TYPE_ANNIVERSARY -> org.fossify.commons.R.string.anniversary
         Event.TYPE_BIRTHDAY -> org.fossify.commons.R.string.birthday
         else -> org.fossify.commons.R.string.other
-    }
-
-    private fun getBigLetterPlaceholder(name: String): Bitmap {
-        val colors = avatarColors(name)
-        val letter = name.getNameLetter()
-        val height = resources.getDimension(R.dimen.top_contact_image_height).toInt()
-        val bitmap = Bitmap.createBitmap(realScreenSize.x, height, Bitmap.Config.ARGB_8888)
-        val canvas = Canvas(bitmap)
-        val view = TextView(this)
-        view.layout(0, 0, bitmap.width, bitmap.height)
-
-        val circlePaint = Paint().apply {
-            color = colors.background
-            isAntiAlias = true
-            style = Paint.Style.FILL
-        }
-
-        val wantedTextSize = bitmap.height / 2f
-        val textPaint = Paint().apply {
-            color = colors.content
-            isAntiAlias = true
-            textAlign = Paint.Align.CENTER
-            textSize = wantedTextSize
-            style = Paint.Style.FILL
-        }
-
-        canvas.drawPaint(circlePaint)
-
-        val xPos = canvas.width / 2f
-        val yPos = canvas.height / 2 - (textPaint.descent() + textPaint.ascent()) / 2
-        canvas.drawText(letter, xPos, yPos, textPaint)
-        view.draw(canvas)
-        return bitmap
     }
 
     protected fun getDefaultRingtoneUri() = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE)

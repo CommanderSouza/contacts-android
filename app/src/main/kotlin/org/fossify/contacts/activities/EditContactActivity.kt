@@ -20,18 +20,21 @@ import android.provider.ContactsContract.CommonDataKinds.StructuredPostal
 import android.provider.ContactsContract.CommonDataKinds.Website
 import android.provider.MediaStore
 import android.telephony.PhoneNumberUtils
+import android.view.View
+import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.core.content.ContextCompat
 import androidx.core.widget.doAfterTextChanged
+import com.google.android.material.textfield.TextInputLayout
+import java.util.LinkedList
+import java.util.Locale
 import org.fossify.commons.dialogs.ConfirmationAdvancedDialog
 import org.fossify.commons.dialogs.RadioGroupDialog
 import org.fossify.commons.dialogs.SelectAlarmSoundDialog
-import org.fossify.commons.extensions.applyColorFilter
+import org.fossify.commons.escale.EscaleCards
 import org.fossify.commons.extensions.beGone
-import org.fossify.commons.extensions.beInvisible
 import org.fossify.commons.extensions.beVisible
 import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.getCachePhoto
@@ -68,6 +71,7 @@ import org.fossify.commons.helpers.DEFAULT_EVENT_TYPE
 import org.fossify.commons.helpers.DEFAULT_IM_TYPE
 import org.fossify.commons.helpers.DEFAULT_PHONE_NUMBER_TYPE
 import org.fossify.commons.helpers.IS_PRIVATE
+import org.fossify.commons.helpers.NavigationIcon
 import org.fossify.commons.helpers.PERMISSION_READ_CONTACTS
 import org.fossify.commons.helpers.PERMISSION_WRITE_CONTACTS
 import org.fossify.commons.helpers.PHOTO_ADDED
@@ -128,8 +132,6 @@ import org.fossify.contacts.helpers.ADD_NEW_CONTACT_NUMBER
 import org.fossify.contacts.helpers.IS_FROM_SIMPLE_CONTACTS
 import org.fossify.contacts.helpers.KEY_EMAIL
 import org.fossify.contacts.helpers.KEY_NAME
-import java.util.LinkedList
-import java.util.Locale
 
 class EditContactActivity : ContactActivity() {
     companion object {
@@ -155,9 +157,6 @@ class EditContactActivity : ContactActivity() {
     private var emailViewToColor: EditText? = null
     private var originalContactSource = ""
     private val binding by viewBinding(ActivityEditContactBinding::inflate)
-    override val appBar get() = binding.contactAppbar
-    override val toolbar get() = binding.contactToolbar
-    override val photoShadow get() = binding.contactPhotoTopShadow
 
     enum class PrimaryNumberStatus {
         UNCHANGED, STARRED, UNSTARRED
@@ -171,7 +170,7 @@ class EditContactActivity : ContactActivity() {
             padBottomImeAndSystem = listOf(binding.contactScrollview)
         )
         setupMenu()
-        followPhoto(binding.contactScrollview, binding.contactPhoto)
+        setupMaterialScrollListener(binding.contactScrollview, binding.contactAppbar)
 
         val action = intent.action
         isThirdPartyIntent = action == Intent.ACTION_EDIT || action == Intent.ACTION_INSERT || action == ADD_NEW_CONTACT_NUMBER
@@ -196,6 +195,17 @@ class EditContactActivity : ContactActivity() {
             }
         } else {
             initContact()
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        setupTopAppBar(binding.contactAppbar, NavigationIcon.Cross)
+        binding.contactToolbar.setNavigationOnClickListener {
+            maybeShowUnsavedChangesDialog {
+                hideKeyboard()
+                finish()
+            }
         }
     }
 
@@ -296,29 +306,6 @@ class EditContactActivity : ContactActivity() {
             updateContactPhoto(contact!!.photoUri, binding.contactPhoto, contact!!.photo)
         }
 
-        val textColor = getProperTextColor()
-        arrayOf(
-            binding.contactNameImage,
-            binding.contactNumbersImage,
-            binding.contactEmailsImage,
-            binding.contactAddressesImage,
-            binding.contactImsImage,
-            binding.contactEventsImage,
-            binding.contactNotesImage,
-            binding.contactRingtoneImage,
-            binding.contactOrganizationImage,
-            binding.contactWebsitesImage,
-            binding.contactGroupsImage,
-            binding.contactSourceImage
-        ).forEach {
-            it.applyColorFilter(textColor)
-        }
-
-        arrayOf(
-            binding.contactNumbersAddNew, binding.contactEmailsAddNew, binding.contactAddressesAddNew, binding.contactImsAddNew, binding.contactEventsAddNew,
-            binding.contactWebsitesAddNew, binding.contactGroupsAddNew
-        ).forEach { it.setTonalColors() }
-
         binding.contactToggleFavorite.setOnClickListener { toggleFavorite() }
         binding.contactPhoto.setOnClickListener { trySetPhoto() }
         binding.contactChangePhoto.setOnClickListener { trySetPhoto() }
@@ -329,10 +316,11 @@ class EditContactActivity : ContactActivity() {
         binding.contactEventsAddNew.setOnClickListener { addNewEventField() }
         binding.contactWebsitesAddNew.setOnClickListener { addNewWebsiteField() }
         binding.contactGroupsAddNew.setOnClickListener { showSelectGroupsDialog() }
-        binding.contactSource.setOnClickListener { showSelectContactSourceDialog() }
+        binding.contactSourceRow.setOnClickListener { showSelectContactSourceDialog() }
 
         binding.contactChangePhoto.setOnLongClickListener { toast(R.string.change_photo); true; }
 
+        binding.contactToolbar.setTitle(if (contact!!.id == 0) org.fossify.commons.R.string.create_new_contact else org.fossify.commons.R.string.edit_contact)
         setupFieldVisibility()
 
         binding.contactToggleFavorite.apply {
@@ -415,13 +403,6 @@ class EditContactActivity : ContactActivity() {
                 true
             }
         }
-
-        binding.contactToolbar.setNavigationOnClickListener {
-            maybeShowUnsavedChangesDialog {
-                hideKeyboard()
-                finish()
-            }
-        }
     }
 
     private fun hasContactChanged() = contact != null && contact != fillContactValues() || originalRingtone != contact?.ringtone
@@ -485,67 +466,52 @@ class EditContactActivity : ContactActivity() {
 
     private fun setupFieldVisibility() {
         val showFields = config.showContactFields
-        if (showFields and (SHOW_PREFIX_FIELD or SHOW_FIRST_NAME_FIELD or SHOW_MIDDLE_NAME_FIELD or SHOW_SURNAME_FIELD or SHOW_SUFFIX_FIELD) == 0) {
-            binding.contactNameImage.beInvisible()
+        fun isShown(field: Int) = showFields and field != 0
+
+        val names = listOf(
+            binding.contactPrefix to SHOW_PREFIX_FIELD,
+            binding.contactFirstName to SHOW_FIRST_NAME_FIELD,
+            binding.contactMiddleName to SHOW_MIDDLE_NAME_FIELD,
+            binding.contactSurname to SHOW_SURNAME_FIELD,
+            binding.contactSuffix to SHOW_SUFFIX_FIELD,
+            binding.contactNickname to SHOW_NICKNAME_FIELD
+        )
+        names.forEach { (view, field) ->
+            view.beVisibleIf(isShown(field))
+            // the outline and the label around it
+            (view.parent.parent as View).beVisibleIf(isShown(field))
         }
 
-        binding.contactPrefix.beVisibleIf(showFields and SHOW_PREFIX_FIELD != 0)
-        binding.contactFirstName.beVisibleIf(showFields and SHOW_FIRST_NAME_FIELD != 0)
-        binding.contactMiddleName.beVisibleIf(showFields and SHOW_MIDDLE_NAME_FIELD != 0)
-        binding.contactSurname.beVisibleIf(showFields and SHOW_SURNAME_FIELD != 0)
-        binding.contactSuffix.beVisibleIf(showFields and SHOW_SUFFIX_FIELD != 0)
-        binding.contactNickname.beVisibleIf(showFields and SHOW_NICKNAME_FIELD != 0)
+        val sections = listOf(
+            binding.contactNameSection to names.fold(0) { fields, (_, field) -> fields or field },
+            binding.contactNumbersSection to SHOW_PHONE_NUMBERS_FIELD,
+            binding.contactEmailsSection to SHOW_EMAILS_FIELD,
+            binding.contactAddressesSection to SHOW_ADDRESSES_FIELD,
+            binding.contactImsSection to SHOW_IMS_FIELD,
+            binding.contactEventsSection to SHOW_EVENTS_FIELD,
+            binding.contactNotesSection to SHOW_NOTES_FIELD,
+            binding.contactRingtoneSection to SHOW_RINGTONE_FIELD,
+            binding.contactOrganizationSection to SHOW_ORGANIZATION_FIELD,
+            binding.contactWebsitesSection to SHOW_WEBSITES_FIELD,
+            binding.contactGroupsSection to SHOW_GROUPS_FIELD,
+            binding.contactSourceSection to SHOW_CONTACT_SOURCE_FIELD
+        )
+        sections.forEach { (section, field) ->
+            section.beVisibleIf(isShown(field))
+            EscaleCards.group(section)
+        }
+    }
 
-        binding.contactSource.beVisibleIf(showFields and SHOW_CONTACT_SOURCE_FIELD != 0)
-        binding.contactSourceImage.beVisibleIf(showFields and SHOW_CONTACT_SOURCE_FIELD != 0)
-
-        val arePhoneNumbersVisible = showFields and SHOW_PHONE_NUMBERS_FIELD != 0
-        binding.contactNumbersImage.beVisibleIf(arePhoneNumbersVisible)
-        binding.contactNumbersHolder.beVisibleIf(arePhoneNumbersVisible)
-        binding.contactNumbersAddNew.beVisibleIf(arePhoneNumbersVisible)
-
-        val areEmailsVisible = showFields and SHOW_EMAILS_FIELD != 0
-        binding.contactEmailsImage.beVisibleIf(areEmailsVisible)
-        binding.contactEmailsHolder.beVisibleIf(areEmailsVisible)
-        binding.contactEmailsAddNew.beVisibleIf(areEmailsVisible)
-
-        val areAddressesVisible = showFields and SHOW_ADDRESSES_FIELD != 0
-        binding.contactAddressesImage.beVisibleIf(areAddressesVisible)
-        binding.contactAddressesHolder.beVisibleIf(areAddressesVisible)
-        binding.contactAddressesAddNew.beVisibleIf(areAddressesVisible)
-
-        val areIMsVisible = showFields and SHOW_IMS_FIELD != 0
-        binding.contactImsImage.beVisibleIf(areIMsVisible)
-        binding.contactImsHolder.beVisibleIf(areIMsVisible)
-        binding.contactImsAddNew.beVisibleIf(areIMsVisible)
-
-        val isOrganizationVisible = showFields and SHOW_ORGANIZATION_FIELD != 0
-        binding.contactOrganizationCompany.beVisibleIf(isOrganizationVisible)
-        binding.contactOrganizationJobPosition.beVisibleIf(isOrganizationVisible)
-        binding.contactOrganizationImage.beVisibleIf(isOrganizationVisible)
-
-        val areEventsVisible = showFields and SHOW_EVENTS_FIELD != 0
-        binding.contactEventsImage.beVisibleIf(areEventsVisible)
-        binding.contactEventsHolder.beVisibleIf(areEventsVisible)
-        binding.contactEventsAddNew.beVisibleIf(areEventsVisible)
-
-        val areWebsitesVisible = showFields and SHOW_WEBSITES_FIELD != 0
-        binding.contactWebsitesImage.beVisibleIf(areWebsitesVisible)
-        binding.contactWebsitesHolder.beVisibleIf(areWebsitesVisible)
-        binding.contactWebsitesAddNew.beVisibleIf(areWebsitesVisible)
-
-        val areGroupsVisible = showFields and SHOW_GROUPS_FIELD != 0
-        binding.contactGroupsImage.beVisibleIf(areGroupsVisible)
-        binding.contactGroupsHolder.beVisibleIf(areGroupsVisible)
-        binding.contactGroupsAddNew.beVisibleIf(areGroupsVisible)
-
-        val areNotesVisible = showFields and SHOW_NOTES_FIELD != 0
-        binding.contactNotes.beVisibleIf(areNotesVisible)
-        binding.contactNotesImage.beVisibleIf(areNotesVisible)
-
-        val isRingtoneVisible = showFields and SHOW_RINGTONE_FIELD != 0
-        binding.contactRingtone.beVisibleIf(isRingtoneVisible)
-        binding.contactRingtoneImage.beVisibleIf(isRingtoneVisible)
+    /** Keeps the text of a field clear of its type, which lies on the field's end. */
+    private fun keepFieldClearOf(typeField: TextView) {
+        val end = typeField.parent as View
+        if (end.tag != null) return
+        end.tag = true
+        val field = ((end.parent as ViewGroup).getChildAt(0) as TextInputLayout).editText!!
+        end.addOnLayoutChangeListener { _, left, _, right, _, _, _, _, _ ->
+            val space = right - left
+            if (field.paddingEnd != space) field.post { field.setPaddingRelative(field.paddingStart, field.paddingTop, space, field.paddingBottom) }
+        }
     }
 
     private fun setupEditContact() {
@@ -634,13 +600,7 @@ class EditContactActivity : ContactActivity() {
                 org.fossify.commons.R.drawable.ic_star_outline_vector
             }
 
-            val drawable = ContextCompat.getDrawable(this@EditContactActivity, drawableId)
-            drawable?.apply {
-                mutate()
-                setTint(getProperTextColor())
-            }
-
-            toggleIcon.setImageDrawable(drawable)
+            toggleIcon.setImageResource(drawableId)
             toggleIcon.beVisible()
             toggleIcon.setOnClickListener {
                 setDefaultNumber(toggleIcon)
@@ -737,7 +697,7 @@ class EditContactActivity : ContactActivity() {
     }
 
     private fun setupRingtone() {
-        binding.contactRingtone.setOnClickListener {
+        binding.contactRingtoneRow.setOnClickListener {
             hideKeyboard()
             val ringtonePickerIntent = getRingtonePickerIntent()
             try {
@@ -810,7 +770,6 @@ class EditContactActivity : ContactActivity() {
 
                 contactEventRemove.apply {
                     beVisible()
-                    setTonalColors()
                     setOnClickListener {
                         resetContactEvent(contactEvent, this)
                     }
@@ -846,7 +805,6 @@ class EditContactActivity : ContactActivity() {
 
                 contactGroupRemove.apply {
                     beVisible()
-                    setTonalColors()
                     setOnClickListener {
                         removeGroup(group.id!!)
                     }
@@ -914,7 +872,7 @@ class EditContactActivity : ContactActivity() {
         }
 
         if (contact!!.addresses.isEmpty()) {
-            addNewAddressField()
+            addNewAddressField(focus = false)
         }
 
         if (contact!!.IMs.isEmpty()) {
@@ -940,6 +898,7 @@ class EditContactActivity : ContactActivity() {
     }
 
     private fun setupPhoneNumberTypePicker(numberTypeField: TextView, type: Int, label: String) {
+        keepFieldClearOf(numberTypeField)
         numberTypeField.apply {
             text = getPhoneNumberTypeText(type, label)
             setOnClickListener {
@@ -949,6 +908,7 @@ class EditContactActivity : ContactActivity() {
     }
 
     private fun setupEmailTypePicker(emailTypeField: TextView, type: Int, label: String) {
+        keepFieldClearOf(emailTypeField)
         emailTypeField.apply {
             text = getEmailTypeText(type, label)
             setOnClickListener {
@@ -958,6 +918,7 @@ class EditContactActivity : ContactActivity() {
     }
 
     private fun setupAddressTypePicker(addressTypeField: TextView, type: Int, label: String) {
+        keepFieldClearOf(addressTypeField)
         addressTypeField.apply {
             text = getAddressTypeText(type, label)
             setOnClickListener {
@@ -967,6 +928,7 @@ class EditContactActivity : ContactActivity() {
     }
 
     private fun setupIMTypePicker(imTypeField: TextView, type: Int, label: String) {
+        keepFieldClearOf(imTypeField)
         imTypeField.apply {
             text = getIMTypeText(type, label)
             setOnClickListener {
@@ -995,7 +957,6 @@ class EditContactActivity : ContactActivity() {
         }
 
         eventHolder.contactEventRemove.apply {
-            setTonalColors()
             setOnClickListener {
                 resetContactEvent(eventField, this@apply)
             }
@@ -1487,14 +1448,14 @@ class EditContactActivity : ContactActivity() {
         }
     }
 
-    private fun addNewAddressField() {
+    private fun addNewAddressField(focus: Boolean = true) {
         if (config.showContactFields and SHOW_STRUCTURED_ADDRESSES_FIELD != 0) {
             val structutedAddressHolder = ItemEditStructuredAddressBinding.inflate(layoutInflater,
                 binding.contactAddressesHolder, false)
             updateTextColors(structutedAddressHolder.root)
             setupAddressTypePicker(structutedAddressHolder.contactStructuredAddressType, DEFAULT_ADDRESS_TYPE, "")
             binding.contactAddressesHolder.addView(structutedAddressHolder.root)
-            binding.contactAddressesHolder.onGlobalLayout {
+            if (focus) binding.contactAddressesHolder.onGlobalLayout {
                 structutedAddressHolder.contactStreet.requestFocus()
                 showKeyboard(structutedAddressHolder.contactStreet)
             }
@@ -1503,7 +1464,7 @@ class EditContactActivity : ContactActivity() {
             updateTextColors(addressHolder.root)
             setupAddressTypePicker(addressHolder.contactAddressType, DEFAULT_ADDRESS_TYPE, "")
             binding.contactAddressesHolder.addView(addressHolder.root)
-            binding.contactAddressesHolder.onGlobalLayout {
+            if (focus) binding.contactAddressesHolder.onGlobalLayout {
                 addressHolder.contactAddress.requestFocus()
                 showKeyboard(addressHolder.contactAddress)
             }
@@ -1752,10 +1713,5 @@ class EditContactActivity : ContactActivity() {
                 }
             }
         }
-    }
-
-    private fun ImageView.setTonalColors() {
-        applyColorFilter(getColor(org.fossify.commons.R.color.escale_on_secondary_container))
-        background.applyColorFilter(getColor(org.fossify.commons.R.color.escale_secondary_container))
     }
 }

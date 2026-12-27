@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- A 32 dp chip in the middle of 48 dp -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetTop="8dp"
+    android:insetBottom="8dp">
+    <ripple android:color="@color/you_ripple_color">
+        <item>
+            <shape android:shape="rectangle">
+                <corners android:radius="@dimen/escale_corner_small" />
+                <solid android:color="@color/escale_secondary_container" />
+            </shape>
+        </item>
+    </ripple>
+</inset>

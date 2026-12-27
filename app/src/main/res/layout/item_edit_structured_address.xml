@@ -1,131 +1,131 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/contact_structured_address_holder"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingEnd="@dimen/activity_margin">
+    android:orientation="vertical">
 
-    <org.fossify.commons.views.MyEditText
-        android:id="@+id/contact_street"
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_alignParentEnd="true"
-        android:hint="@string/street"
-        android:inputType="textCapWords"
-        android:lines="1"
-        android:maxLines="1"
-        android:singleLine="true"
-        android:textCursorDrawable="@null"
-        android:textSize="@dimen/bigger_text_size"/>
+        android:layout_height="wrap_content">
 
-    <org.fossify.commons.views.MyTextView
-        android:id="@+id/contact_structured_address_type"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignBottom="@+id/contact_street"
-        android:layout_alignTop="@+id/contact_street"
-        android:layout_alignParentEnd="true"
-        android:background="?attr/selectableItemBackground"
-        android:paddingLeft="@dimen/medium_margin"
-        android:paddingRight="@dimen/medium_margin"
-        android:text="@string/address"
-        android:textSize="@dimen/bigger_text_size"/>
+        <org.fossify.commons.views.MyTextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/street">
+
+            <org.fossify.commons.views.MyEditText
+                android:id="@+id/contact_street"
+                style="@style/ContactFormField"
+                android:inputType="textCapWords" />
+
+        </org.fossify.commons.views.MyTextInputLayout>
+
+        <LinearLayout
+            android:id="@+id/contact_street_end"
+            style="@style/ContactFormFieldEnd">
+
+            <TextView
+                android:id="@+id/contact_structured_address_type"
+                style="@style/ContactFormType"
+                tools:text="@string/home" />
+
+        </LinearLayout>
+    </FrameLayout>
 
     <LinearLayout
-        android:id="@+id/contact_neighborhood_holder"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/contact_street"
-        android:orientation="horizontal"
-        android:baselineAligned="false">
+        android:baselineAligned="false"
+        android:orientation="horizontal">
 
-        <org.fossify.commons.views.MyEditText
-            android:id="@+id/contact_neighborhood"
+        <org.fossify.commons.views.MyTextInputLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:hint="@string/neighborhood"
-            android:inputType="textCapWords"
-            android:lines="1"
-            android:maxLines="1"
-            android:singleLine="true"
-            android:textCursorDrawable="@null"
-            android:textSize="@dimen/bigger_text_size"/>
+            android:layout_marginEnd="@dimen/medium_margin"
+            android:hint="@string/neighborhood">
 
-        <org.fossify.commons.views.MyEditText
-            android:id="@+id/contact_pobox"
+            <org.fossify.commons.views.MyEditText
+                android:id="@+id/contact_neighborhood"
+                style="@style/ContactFormField"
+                android:inputType="textCapWords" />
+
+        </org.fossify.commons.views.MyTextInputLayout>
+
+        <org.fossify.commons.views.MyTextInputLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:hint="@string/pobox"
-            android:inputType="textCapWords"
-            android:lines="1"
-            android:maxLines="1"
-            android:singleLine="true"
-            android:textCursorDrawable="@null"
-            android:textSize="@dimen/bigger_text_size"/>
+            android:hint="@string/pobox">
+
+            <org.fossify.commons.views.MyEditText
+                android:id="@+id/contact_pobox"
+                style="@style/ContactFormField"
+                android:inputType="textCapWords" />
+
+        </org.fossify.commons.views.MyTextInputLayout>
+
     </LinearLayout>
 
     <LinearLayout
-        android:id="@+id/contact_city_holder"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@id/contact_neighborhood_holder"
-        android:orientation="horizontal"
-        android:baselineAligned="false">
+        android:baselineAligned="false"
+        android:orientation="horizontal">
 
-        <org.fossify.commons.views.MyEditText
-            android:id="@+id/contact_postcode"
+        <org.fossify.commons.views.MyTextInputLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:hint="@string/postcode"
-            android:inputType="textCapWords"
-            android:lines="1"
-            android:maxLines="1"
-            android:singleLine="true"
-            android:textCursorDrawable="@null"
-            android:textSize="@dimen/bigger_text_size"/>
+            android:layout_marginEnd="@dimen/medium_margin"
+            android:hint="@string/postcode">
 
-        <org.fossify.commons.views.MyEditText
-            android:id="@+id/contact_city"
+            <org.fossify.commons.views.MyEditText
+                android:id="@+id/contact_postcode"
+                style="@style/ContactFormField"
+                android:inputType="textCapWords" />
+
+        </org.fossify.commons.views.MyTextInputLayout>
+
+        <org.fossify.commons.views.MyTextInputLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:hint="@string/city"
-            android:inputType="textCapWords"
-            android:lines="1"
-            android:maxLines="1"
-            android:singleLine="true"
-            android:textCursorDrawable="@null"
-            android:textSize="@dimen/bigger_text_size"/>
+            android:hint="@string/city">
+
+            <org.fossify.commons.views.MyEditText
+                android:id="@+id/contact_city"
+                style="@style/ContactFormField"
+                android:inputType="textCapWords" />
+
+        </org.fossify.commons.views.MyTextInputLayout>
+
     </LinearLayout>
 
-    <org.fossify.commons.views.MyEditText
-        android:id="@+id/contact_region"
+    <org.fossify.commons.views.MyTextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignParentEnd="true"
-        android:layout_below="@+id/contact_city_holder"
-        android:hint="@string/region"
-        android:inputType="textCapWords"
-        android:lines="1"
-        android:maxLines="1"
-        android:singleLine="true"
-        android:textCursorDrawable="@null"
-        android:textSize="@dimen/bigger_text_size"/>
+        android:hint="@string/region">
 
-    <org.fossify.commons.views.MyEditText
-        android:id="@+id/contact_country"
+        <org.fossify.commons.views.MyEditText
+            android:id="@+id/contact_region"
+            style="@style/ContactFormField"
+            android:inputType="textCapWords" />
+
+    </org.fossify.commons.views.MyTextInputLayout>
+
+    <org.fossify.commons.views.MyTextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignParentEnd="true"
-        android:layout_below="@+id/contact_region"
-        android:hint="@string/country"
-        android:inputType="textCapWords"
-        android:lines="1"
-        android:maxLines="1"
-        android:singleLine="true"
-        android:textCursorDrawable="@null"
-        android:textSize="@dimen/bigger_text_size"/>
-</RelativeLayout>
+        android:hint="@string/country">
+
+        <org.fossify.commons.views.MyEditText
+            android:id="@+id/contact_country"
+            style="@style/ContactFormField"
+            android:inputType="textCapWords" />
+
+    </org.fossify.commons.views.MyTextInputLayout>
+
+</LinearLayout>
